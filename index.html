@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Remedies for Gout & Arthritis</title>
+<meta name="claude:search" content="Homepage of a US-focused health website about natural home remedies for gout and arthritis. It has a large article search bar, topic-tagged articles with read times, a Top Pick product comparison with pros and Amazon buttons, a short gout guide, and a footer with a Facebook link and medical disclaimer. Large readable type in deep green, pale yellow and white, similar to Verywell Health and Dr. Axe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --soft: #eef6f0; --cream: #fff6d6; --green: #1e5a3c; --green-d: #154530; --on-green: #ffffff;
+  --gold: #f2c94c; --on-gold: #3d3000; --ink: #1f2a24; --muted: #41504a; --line: #d3e0d7;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121817; --soft: #19231f; --cream: #26241a; --green: #7fd09d; --green-d: #a3e0b9; --on-green: #0f1f17;
+    --gold: #e6bb3a; --on-gold: #2b2200; --ink: #eef3ef; --muted: #b4c2b9; --line: #2c3b33;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121817; --soft: #19231f; --cream: #26241a; --green: #7fd09d; --green-d: #a3e0b9; --on-green: #0f1f17;
+  --gold: #e6bb3a; --on-gold: #2b2200; --ink: #eef3ef; --muted: #b4c2b9; --line: #2c3b33;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 1.15rem; line-height: 1.75; }
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 49; }
+h1, h2, h3, .logo { font-family: Fraunces, Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--green); color: var(--on-green); padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); border-bottom: 2px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.logo { font-size: 1.2rem; font-weight: 700; color: var(--green); text-decoration: none; max-width: 14em; }
+nav ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
+nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+nav a:hover { background: var(--soft); }
+nav a.fb { background: var(--green); color: var(--on-green); margin-left: 8px; padding: 11px 20px; }
+nav a.fb:hover { background: var(--green-d); }
+.menu-btn { display: none; min-height: 48px; background: none; border: 2px solid var(--line); border-radius: 8px; padding: 0 16px; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; border: 2px solid var(--green); cursor: pointer; }
+.btn.primary { background: var(--green); color: var(--on-green); }
+.btn.primary:hover { background: var(--green-d); border-color: var(--green-d); }
+.btn.ghost { color: var(--green); background: var(--bg); }
+.btn.ghost:hover { background: var(--soft); }
+
+.hero { background: var(--cream); padding: 72px 0 56px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); max-width: 17em; color: var(--green); }
+.hero .lead { font-size: 1.3rem; color: var(--muted); max-width: 36em; margin: 18px 0 28px; }
+.search { display: flex; gap: 12px; max-width: 720px; }
+.search input { flex: 1; min-width: 0; min-height: 60px; padding: 0 20px; font: inherit; font-size: 1.15rem; color: var(--ink); background: var(--bg); border: 2px solid var(--green); border-radius: 12px; }
+.search .btn { min-height: 60px; }
+.tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 40px 0 0; }
+.tips li { background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 18px 20px; line-height: 1.5; }
+.tips b { display: block; color: var(--green); font-size: 1.1rem; margin-bottom: 4px; }
+.tips b::before { content: "\2713\00a0"; }
+
+section { padding: 80px 0; }
+.head { max-width: 42em; margin-bottom: 32px; }
+.head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); color: var(--green); margin-bottom: 10px; }
+.head p { margin: 0; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filters button { min-height: 48px; padding: 0 20px; border-radius: 99px; border: 2px solid var(--line); background: var(--bg); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card { display: flex; flex-direction: column; gap: 12px; background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 26px; position: relative; }
+.card h3 { font-size: 1.3rem; }
+.card p { margin: 0; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 1rem; color: var(--muted); }
+.tag { background: var(--soft); color: var(--green-d); font-weight: 700; padding: 2px 14px; border-radius: 99px; }
+.card .btn { margin-top: auto; align-self: flex-start; min-height: 48px; }
+.empty { display: none; padding: 24px; background: var(--soft); border-radius: 12px; }
+
+.img { margin: 0; overflow: hidden; background: var(--soft); aspect-ratio: 16 / 10; border-radius: 14px; }
+.img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card > .img { margin: -26px -26px 6px; border-radius: 14px 14px 0 0; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero .hero-img { aspect-ratio: 4 / 5; border-radius: 22px; box-shadow: 0 14px 34px rgba(21, 69, 48, 0.2); }
+.badge { z-index: 2; }
+.products { background: var(--soft); }
+.card.top { border-color: var(--gold); background: var(--cream); }
+.badge { position: absolute; top: -16px; left: 22px; background: var(--gold); color: var(--on-gold); font-weight: 700; padding: 3px 16px; border-radius: 99px; }
+.best { font-weight: 600; color: var(--green-d); }
+.pros { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; line-height: 1.5; }
+.pros li { padding-left: 28px; position: relative; }
+.pros li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.note { margin: 28px 0 0; font-size: 1rem; color: var(--muted); }
+
+.qa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+details { border: 2px solid var(--line); border-radius: 12px; padding: 0 22px; background: var(--bg); }
+summary { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0; cursor: pointer; list-style: none; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1.15rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--green); font-size: 1.5rem; line-height: 1; }
+details[open] summary::after { content: "\2212"; }
+details p { margin: 0 0 18px; color: var(--muted); }
+.callout { margin-top: 24px; border-left: 6px solid var(--gold); background: var(--cream); border-radius: 0 12px 12px 0; padding: 18px 22px; }
+.callout p { margin: 0; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.about h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); color: var(--green); }
+.about p { margin: 0 0 16px; color: var(--muted); }
+
+footer { background: #173a29; color: #e1ece5; padding: 56px 0 40px; font-size: 1.05rem; }
+footer a { color: #ffe9a3; }
+.fcols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+footer .logo { color: #fff; }
+footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3; text-decoration: none; }
+.disc { background: rgba(255,255,255,.07); border-radius: 14px; padding: 24px; }
+.disc h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; }
+.disc p { margin: 0 0 12px; font-size: 1rem; line-height: 1.65; color: #d3e3d9; }
+.copy { margin: 24px 0 0; color: #b6cbbd; font-size: 1rem; }
+
+@media (max-width: 860px) {
+  body { font-size: 1.1rem; }
+  .grid, .tips, .qa, .about .wrap, .hero-grid { grid-template-columns: 1fr; }
+  .hero .hero-img { aspect-ratio: 16 / 10; }
+  .about .wrap { gap: 8px; }
+  section { padding: 56px 0; }
+  .hero { padding: 48px 0 40px; }
+  .search { flex-direction: column; }
+  .menu-btn { display: block; }
+  nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 2px solid var(--line); display: none; }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; align-items: stretch; padding: 12px 24px 20px; }
+  nav a.fb { margin: 8px 0 0; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#remedies">Skip to articles</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Home Remedies for Gout &amp; Arthritis</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#remedies">Remedies &amp; Blog</a></li>
+        <li><a href="#products">Recommended Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="fb" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Follow on Facebook</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid"><div>
+      <h1>Natural, research-informed relief for gout and arthritis</h1>
+      <p class="lead">Search easy-to-read guides on foods, habits and gentle home remedies that may help you feel more comfortable, always alongside your doctor’s advice.</p>
+      <form class="search" id="sform" role="search">
+        <label for="q" style="position:absolute;left:-999px">Search articles</label>
+        <input id="q" type="search" placeholder="Try “tart cherry”, “uric acid” or “knee pain”" autocomplete="off">
+        <button class="btn primary" type="submit">Search Articles</button>
+      </form>
+      </div>
+      <figure class="img hero-img" data-slot="hero"></figure>
+      </div>
+      <ul class="tips">
+        <li><b>Based on research</b>We draw on trusted sources such as the CDC and NIH.</li>
+        <li><b>Safe, gentle tips</b>Natural ideas that are simple and low-risk to try.</li>
+        <li><b>Doctor first</b>Our guides support, and never replace, medical care.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="remedies">
+    <div class="wrap">
+      <div class="head">
+        <h2>Latest Articles</h2>
+        <p>Choose a topic or use the search bar above.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
+      <div class="grid" id="articles" aria-live="polite"></div>
+      <p class="empty" id="empty">No articles match your search. Try a simpler word, or <a href="#remedies" id="reset">show all articles</a>.</p>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="head">
+        <h2>Recommended Products</h2>
+        <p>Our short list of supportive products, with the main pros at a glance.</p>
+      </div>
+      <div class="grid">
+        <article class="card top">
+          <span class="badge">Top Pick</span>
+          <figure class="img" data-slot="supplement"></figure>
+          <h3>Tart Cherry Extract</h3>
+          <p class="best">Best for: everyday joint comfort support</p>
+          <ul class="pros">
+            <li>Concentrated natural antioxidants</li>
+            <li>Easy daily capsule, no sugary juice</li>
+            <li>Often used to support healthy uric acid levels</li>
+          </ul>
+          <a class="btn primary" href="#" rel="sponsored noopener">Check Price on Amazon</a>
+        </article>
+        <article class="card">
+          <figure class="img" data-slot="test"></figure>
+          <h3>Uric Acid Test Kit</h3>
+          <p class="best">Best for: tracking progress at home</p>
+          <ul class="pros">
+            <li>Quick results in minutes</li>
+            <li>Simple readings to share with your doctor</li>
+            <li>Helps you see how diet changes are working</li>
+          </ul>
+          <a class="btn primary" href="#" rel="sponsored noopener">Check Price on Amazon</a>
+        </article>
+        <article class="card">
+          <figure class="img" data-slot="cream"></figure>
+          <h3>Joint Support Cream</h3>
+          <p class="best">Best for: sore knees, hands and toes</p>
+          <ul class="pros">
+            <li>Cooling botanical ingredients</li>
+            <li>Non-greasy and easy to massage in</li>
+            <li>Targeted, temporary relief of aches</li>
+          </ul>
+          <a class="btn primary" href="#" rel="sponsored noopener">Check Price on Amazon</a>
+        </article>
+      </div>
+      <p class="note">How we choose: we look for simple ingredients, clear labels and good customer feedback. Talk to your doctor before trying any supplement. As an affiliate, we may earn a commission from qualifying purchases at no extra cost to you.</p>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="head">
+        <h2>Gout at a Glance</h2>
+        <p>Quick answers to the questions we hear most. Updated December 2026.</p>
+      </div>
+      <div class="qa">
+        <details><summary>What are the symptoms of gout?</summary><p>Sudden, intense pain with swelling, redness and warmth in a joint, most often the big toe. A flare can last a week or two.</p></details>
+        <details><summary>What causes gout flares?</summary><p>Uric acid builds up and forms sharp crystals in a joint. Family history, alcohol, some medicines and kidney problems can raise the risk.</p></details>
+        <details><summary>Which foods may trigger gout?</summary><p>Red and organ meats, some shellfish, alcohol (especially beer) and sugary drinks are common triggers.</p></details>
+        <details><summary>Which home habits may help?</summary><p>Drinking plenty of water, resting and cooling the joint, and eating more vegetables and tart cherries are popular supportive habits.</p></details>
+      </div>
+      <div class="callout"><p><strong>When to get medical help.</strong> Sudden, severe joint pain, especially with fever or a hot, red joint, should be checked by a doctor promptly.</p></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" style="background:var(--cream)">
+    <div class="wrap">
+      <h2>About This Site</h2>
+      <div>
+        <p>Living with gout or arthritis can make everyday moments feel hard. We share natural, home-based ideas that are simple to try, from smarter food choices to soothing daily routines.</p>
+        <p>Everything here is written to inform and encourage, never to replace the care of your own doctor.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <span class="logo">Home Remedies for Gout &amp; Arthritis</span>
+      <a class="btn primary" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Visit Our Facebook Page</a>
+    </div>
+    <div class="disc">
+      <h3>Medical Disclaimer</h3>
+      <p>The information on this website is provided for educational and informational purposes only and is not medical advice. It is not a substitute for professional diagnosis, treatment, or the advice of your physician or other qualified health provider. Reading this site does not create a doctor-patient relationship.</p>
+      <p>Never disregard professional medical advice or delay seeking it because of something you read here. If you think you may have a medical emergency, call 911 or your local emergency number right away. Consult your doctor before changing your diet, starting supplements, or using any natural remedy, especially if you are pregnant, nursing, taking medication, or have a medical condition.</p>
+      <p>These statements have not been evaluated by the U.S. Food and Drug Administration. Products mentioned are not intended to diagnose, treat, cure, or prevent any disease.</p>
+      <p><strong>Affiliate disclosure:</strong> Some links on this site are affiliate links, and we may earn a commission from qualifying purchases at no extra cost to you.</p>
+      <p>Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC: Gout</a> and <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS: Gout</a>.</p>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Home Remedies for Gout &amp; Arthritis. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var data = [
+    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "12-low-purine-foods.html"],
+    ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html"],
+    ["Pain Relief", 4, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Warm baths, light stretching and easy routines that may keep stiff joints moving more freely."],
+    ["Natural Remedies", 5, "Tart Cherry for Gout: What Studies Suggest", "A plain-English look at the research on tart cherry and how to use it safely with your doctor."],
+    ["Diet & Nutrition", 7, "Anti-Inflammatory Foods for Arthritis: A Simple Grocery List", "A printable shopping list of everyday foods that support a joint-friendly, balanced diet."],
+    ["Pain Relief", 4, "Warm or Cold? Which Works Better for Sore Joints", "Learn when heat soothes stiffness and when a cold pack may calm swelling and sharp pain."]
+  ];
+  // ===== Images =====
+  // Paste your own photo URLs below (for example from Unsplash, using the
+  // "images.unsplash.com/photo-...?auto=format&fit=crop&w=1200&q=80" form).
+  // Any slot left empty, or any link that fails to load, shows a built-in illustration instead.
+  var PHOTOS = { hero: "", veg: "", cherry: "", water: "", leaf: "", supplement: "", test: "", cream: "" };
+  var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
+  var BG = {
+    cherry: ["#fde1e3", "#fff4e0"], veg: ["#d9efd8", "#f3fbe9"], water: ["#dff2f0", "#fffbe0"], leaf: ["#e3f1e5", "#fff6d6"],
+    hero: ["#dcefdc", "#fff6d6"], supplement: ["#f3f7e8", "#e0efe4"], test: ["#e6f0f4", "#eef7ef"], cream: ["#fdf3dc", "#e3f2e6"]
+  };
+  var S = {
+    cherry: '<path d="M165 40C150 70 130 100 118 128M165 40C175 75 190 100 198 125" stroke="#3f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M165 40q38-26 66-6q-30 26-66 6z" fill="#3f8f5b"/><circle cx="118" cy="146" r="30" fill="#b3202f"/><circle cx="200" cy="144" r="30" fill="#c2283a"/><circle cx="108" cy="136" r="7" fill="#fff" opacity=".45"/><circle cx="190" cy="134" r="7" fill="#fff" opacity=".45"/>',
+    veg: '<path d="M52 168L118 98L138 118Z" fill="#f08a24"/><path d="M118 98q-8-26 6-34M118 98q4-28 26-30" stroke="#3f8f5b" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="156" y="112" width="18" height="46" rx="6" fill="#8fc58f"/><circle cx="165" cy="92" r="22" fill="#3f8f5b"/><circle cx="142" cy="106" r="17" fill="#4aa06a"/><circle cx="188" cy="106" r="17" fill="#4aa06a"/><circle cx="238" cy="130" r="32" fill="#d94b3d"/><path d="M226 100q12 10 24 0q-6 14-12 14q-6 0-12-14z" fill="#3f8f5b"/>',
+    water: '<path d="M108 52h104l-10 112q-1 10-11 10h-62q-10 0-11-10z" fill="#fff" fill-opacity=".7" stroke="#8cc7bc" stroke-width="4"/><path d="M112 82h96l-6 80q-1 8-10 8h-64q-9 0-10-8z" fill="#bfe6df" fill-opacity=".8"/><circle cx="206" cy="58" r="28" fill="#f6d44d" stroke="#e7b81c" stroke-width="4"/><path d="M206 30v56M178 58h56M186 38l40 40M226 38l-40 40" stroke="#fff3a8" stroke-width="3"/><ellipse cx="138" cy="66" rx="16" ry="8" fill="#4aa06a" transform="rotate(-25 138 66)"/><ellipse cx="156" cy="58" rx="14" ry="7" fill="#3f8f5b" transform="rotate(20 156 58)"/>',
+    leaf: '<path d="M70 160C60 90 110 40 190 36c4 80-40 128-120 124z" fill="#4aa06a"/><path d="M70 160C100 110 140 78 180 50" stroke="#e9f5ea" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M190 170c-6-50 20-90 70-104c10 52-14 92-70 104z" fill="#7cc496"/>',
+    hero: '<path d="M62 118h196q-8 62-98 62t-98-62z" fill="#c58b52"/><rect x="56" y="110" width="208" height="14" rx="7" fill="#d9a066"/><circle cx="112" cy="98" r="24" fill="#e8553d"/><circle cx="160" cy="84" r="28" fill="#f6c445"/><circle cx="210" cy="100" r="22" fill="#6bb36f"/><circle cx="136" cy="102" r="18" fill="#b3202f"/><path d="M160 56q22-24 46-14q-16 22-46 14z" fill="#3f8f5b"/><path d="M96 74q-18-18-4-34q16 16 4 34z" fill="#4aa06a"/>',
+    supplement: '<rect x="124" y="70" width="72" height="104" rx="14" fill="#1e5a3c"/><rect x="130" y="46" width="60" height="28" rx="7" fill="#f2c94c"/><rect x="134" y="104" width="52" height="44" rx="7" fill="#fff6d6"/><circle cx="160" cy="126" r="10" fill="#b3202f"/><rect x="214" y="140" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(-20 229 147)"/><rect x="236" y="120" width="30" height="14" rx="7" fill="#7cc496" transform="rotate(25 251 127)"/><rect x="66" y="146" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(15 81 153)"/>',
+    test: '<rect x="112" y="40" width="96" height="124" rx="18" fill="#fff" stroke="#1e5a3c" stroke-width="5"/><rect x="126" y="56" width="68" height="40" rx="8" fill="#d9efd8"/><path d="M136 80l12-10l10 8l14-14l10 6" stroke="#1e5a3c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="130" r="14" fill="#1e5a3c"/><rect x="226" y="60" width="16" height="90" rx="5" fill="#f2c94c"/><rect x="226" y="60" width="16" height="30" rx="5" fill="#b3202f"/>',
+    cream: '<rect x="78" y="88" width="140" height="56" rx="14" fill="#2f7d4f"/><rect x="62" y="94" width="18" height="44" rx="4" fill="#1e5a3c"/><rect x="216" y="98" width="34" height="36" rx="7" fill="#f2c94c"/><rect x="100" y="104" width="86" height="24" rx="6" fill="#fff6d6"/><path d="M112 116h60" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round"/><path d="M240 168q10-30 34-30q-4 26-34 30z" fill="#7cc496"/><circle cx="86" cy="164" r="10" fill="#fff6d6" opacity=".8"/>'
+  };
+  function art(k) {
+    var c = BG[k];
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/>' + S[k] + '</svg>');
+  }
+  function pic(k) {
+    return '<img src="' + (PHOTOS[k] || art(k)) + '" alt="" loading="lazy" decoding="async" data-k="' + k + '">';
+  }
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.dataset.k && !t.dataset.f) { t.dataset.f = "1"; t.src = art(t.dataset.k); }
+  }, true);
+  document.querySelectorAll("[data-slot]").forEach(function (f) { f.innerHTML = pic(f.getAttribute("data-slot")); });
+
+  var topics = ["All"].concat(data.map(function (d) { return d[0]; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
+  var topic = "All", query = "";
+  var list = document.getElementById("articles"), empty = document.getElementById("empty");
+  var filters = document.getElementById("filters"), q = document.getElementById("q");
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function render() {
+    var n = 0, html = "";
+    data.forEach(function (d, i) {
+      var hay = (d[0] + " " + d[2] + " " + d[3]).toLowerCase();
+      if ((topic === "All" || d[0] === topic) && hay.indexOf(query) !== -1) {
+        n++;
+        html += '<article class="card"><figure class="img">' + pic(KEYS[i]) + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + (d[4] || "#") + '">Read More</a></article>';
+      }
+    });
+    list.innerHTML = html;
+    empty.style.display = n ? "none" : "block";
+  }
+  function drawFilters() {
+    filters.innerHTML = topics.map(function (t) {
+      return '<button type="button" aria-pressed="' + (t === topic) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join("");
+  }
+  filters.addEventListener("click", function (e) {
+    var t = e.target.getAttribute("data-t");
+    if (t) { topic = t; drawFilters(); render(); }
+  });
+  q.addEventListener("input", function () { query = q.value.trim().toLowerCase(); render(); });
+  document.getElementById("sform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    query = q.value.trim().toLowerCase();
+    render();
+    document.getElementById("remedies").scrollIntoView();
+  });
+  document.getElementById("reset").addEventListener("click", function (e) {
+    e.preventDefault(); q.value = ""; query = ""; topic = "All"; drawFilters(); render();
+  });
+  drawFilters(); render();
+
+  var btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
