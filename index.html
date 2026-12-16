@@ -278,14 +278,15 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 
 <script>
 (function () {
-  var data = [
-    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "12-low-purine-foods.html"],
-    ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html"],
-    ["Pain Relief", 4, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Warm baths, light stretching and easy routines that may keep stiff joints moving more freely."],
-    ["Natural Remedies", 5, "Tart Cherry for Gout: What Studies Suggest", "A plain-English look at the research on tart cherry and how to use it safely with your doctor."],
+ var data = [
+    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "12-low-purine-foods.html", "images/12-low-purine-foods/hero.png"],
+    ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html", "images/7-natural-ways/hero.png"],
+    ["Pain Relief", 4, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Warm baths, light stretching and easy routines that may keep stiff joints moving more freely.", "post/gentle-daily-habits-for-arthritis-joint-pain.html", "images/arthritis-daily-habits/hero.png"],
+    ["Natural Remedies", 5, "Tart Cherry for Gout: What Studies Suggest", "A plain-English look at the research on tart cherry and how to use it safely with your doctor.", "post/tart-cherry-for-gout.html", "images/tart-cherry-gout/hero.png"],
     ["Diet & Nutrition", 7, "Anti-Inflammatory Foods for Arthritis: A Simple Grocery List", "A printable shopping list of everyday foods that support a joint-friendly, balanced diet."],
     ["Pain Relief", 4, "Warm or Cold? Which Works Better for Sore Joints", "Learn when heat soothes stiffness and when a cold pack may calm swelling and sharp pain."]
-  ];
+  ]; 
+
   // ===== Images =====
   // Paste your own photo URLs below (for example from Unsplash, using the
   // "images.unsplash.com/photo-...?auto=format&fit=crop&w=1200&q=80" form).
@@ -331,8 +332,16 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
       var hay = (d[0] + " " + d[2] + " " + d[3]).toLowerCase();
       if ((topic === "All" || d[0] === topic) && hay.indexOf(query) !== -1) {
         n++;
-        html += '<article class="card"><figure class="img">' + pic(KEYS[i]) + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + (d[4] || "#") + '">Read More</a></article>';
+        var fallbackKey = KEYS[i % KEYS.length] || "leaf";
+        var imgTag = d[5]
+          ? '<img src="' + esc(d[5]) + '" alt="' + esc(d[2]) + '" loading="lazy" decoding="async" data-k="' + fallbackKey + '">'
+          : pic(fallbackKey);
+        html += '<article class="card"><figure class="img">' + imgTag + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + (d[4] || "#") + '">Read More</a></article>';
       }
+    });
+    list.innerHTML = html;
+    empty.style.display = n ? "none" : "block";
+  }
     });
     list.innerHTML = html;
     empty.style.display = n ? "none" : "block";
