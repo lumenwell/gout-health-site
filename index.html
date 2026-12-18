@@ -59,26 +59,19 @@ nav a.fb:hover { background: var(--green-d); }
   padding: 72px 0 56px;
   overflow: hidden;
 }
-
-/* Tạo lớp phủ mờ tinh tế cho ảnh nền */
 .hero::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background: url('images/bg-walk.png') no-repeat center 30%;
   background-size: cover;
-  filter: blur(8px) brightness(1.05); /* Làm mờ ảnh 8px và tăng sáng nhẹ */
-  transform: scale(1.05); /* Tránh viền trắng khi bị mờ ở rìa */
-  opacity: 0.28; /* Độ hiển thị của ảnh nền (28%) để không làm chói chữ */
+  filter: blur(8px) brightness(1.05);
+  transform: scale(1.05);
+  opacity: 0.28;
   pointer-events: none;
   z-index: 1;
 }
-
-/* Đảm bảo toàn bộ chữ và nội dung nổi lên trên ảnh nền */
-.hero .wrap {
-  position: relative;
-  z-index: 2;
-}
+.hero .wrap { position: relative; z-index: 2; }
 
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); max-width: 17em; color: var(--green); }
 .hero .lead { font-size: 1.3rem; color: var(--muted); max-width: 36em; margin: 18px 0 28px; }
@@ -111,10 +104,9 @@ section { padding: 80px 0; }
 .card > .img { margin: -26px -26px 6px; border-radius: 14px 14px 0 0; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
 .hero .hero-img { aspect-ratio: 4 / 5; border-radius: 22px; box-shadow: 0 14px 34px rgba(21, 69, 48, 0.2); }
-.badge { z-index: 2; }
 .products { background: var(--soft); }
 .card.top { border-color: var(--gold); background: var(--cream); }
-.badge { position: absolute; top: -16px; left: 22px; background: var(--gold); color: var(--on-gold); font-weight: 700; padding: 3px 16px; border-radius: 99px; }
+.badge { position: absolute; top: -16px; left: 22px; background: var(--gold); color: var(--on-gold); font-weight: 700; padding: 3px 16px; border-radius: 99px; z-index: 2; }
 .best { font-weight: 600; color: var(--green-d); }
 .pros { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; line-height: 1.5; }
 .pros li { padding-left: 28px; position: relative; }
@@ -306,20 +298,25 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 
 <script>
 (function () {
- var data = [
+  var data = [
     ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "12-low-purine-foods.html", "images/12-low-purine-foods/hero.png"],
     ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html", "images/7-natural-ways/hero.png"],
     ["Pain Relief", 4, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Warm baths, light stretching and easy routines that may keep stiff joints moving more freely.", "post/gentle-daily-habits-for-arthritis-joint-pain.html", "images/arthritis-daily-habits/hero.png"],
     ["Natural Remedies", 5, "Tart Cherry for Gout: What Studies Suggest", "A plain-English look at the research on tart cherry and how to use it safely with your doctor.", "post/tart-cherry-for-gout.html", "images/tart-cherry-gout/hero.png"],
     ["Diet & Nutrition", 7, "Anti-Inflammatory Foods for Arthritis: A Simple Grocery List", "A printable shopping list of everyday foods that support a joint-friendly, balanced diet."],
     ["Pain Relief", 4, "Warm or Cold? Which Works Better for Sore Joints", "Learn when heat soothes stiffness and when a cold pack may calm swelling and sharp pain."]
-  ]; 
+  ];
 
-  // ===== Images =====
-  // Paste your own photo URLs below (for example from Unsplash, using the
-  // "images.unsplash.com/photo-...?auto=format&fit=crop&w=1200&q=80" form).
-  // Any slot left empty, or any link that fails to load, shows a built-in illustration instead.
-  var PHOTOS = { hero: "", veg: "", cherry: "", water: "", leaf: "", supplement: "", test: "", cream: "" };
+  var PHOTOS = {
+    hero: "images/hero-main.png",
+    veg: "",
+    cherry: "",
+    water: "",
+    leaf: "",
+    supplement: "images/sup1-cherry.png",
+    test: "images/sup2-test.png",
+    cream: "images/sup3-cream.png"
+  };
   var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
   var BG = {
     cherry: ["#fde1e3", "#fff4e0"], veg: ["#d9efd8", "#f3fbe9"], water: ["#dff2f0", "#fffbe0"], leaf: ["#e3f1e5", "#fff6d6"],
@@ -353,7 +350,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   var list = document.getElementById("articles"), empty = document.getElementById("empty");
   var filters = document.getElementById("filters"), q = document.getElementById("q");
 
-  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function render() {
     var n = 0, html = "";
     data.forEach(function (d, i) {
@@ -364,12 +361,8 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
         var imgTag = d[5]
           ? '<img src="' + esc(d[5]) + '" alt="' + esc(d[2]) + '" loading="lazy" decoding="async" data-k="' + fallbackKey + '">'
           : pic(fallbackKey);
-        html += '<article class="card"><figure class="img">' + imgTag + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + (d[4] || "#") + '">Read More</a></article>';
+        html += '<article class="card"><figure class="img">' + imgTag + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + esc(d[4] || "#") + '">Read More</a></article>';
       }
-    });
-    list.innerHTML = html;
-    empty.style.display = n ? "none" : "block";
-  }
     });
     list.innerHTML = html;
     empty.style.display = n ? "none" : "block";
