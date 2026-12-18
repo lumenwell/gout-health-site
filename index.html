@@ -51,7 +51,35 @@ nav a.fb:hover { background: var(--green-d); }
 .btn.ghost { color: var(--green); background: var(--bg); }
 .btn.ghost:hover { background: var(--soft); }
 
-.hero { background: var(--cream); padding: 72px 0 56px; }
+.hero {
+  position: relative;
+  background: linear-gradient(rgba(255, 246, 214, 0.82), rgba(255, 246, 214, 0.88)),
+              url('images/bg-walk.jpg') no-repeat center 30%;
+  background-size: cover;
+  padding: 72px 0 56px;
+  overflow: hidden;
+}
+
+/* Tạo lớp phủ mờ tinh tế cho ảnh nền */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('images/bg-walk.jpg') no-repeat center 30%;
+  background-size: cover;
+  filter: blur(8px) brightness(1.05); /* Làm mờ ảnh 8px và tăng sáng nhẹ */
+  transform: scale(1.05); /* Tránh viền trắng khi bị mờ ở rìa */
+  opacity: 0.28; /* Độ hiển thị của ảnh nền (28%) để không làm chói chữ */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Đảm bảo toàn bộ chữ và nội dung nổi lên trên ảnh nền */
+.hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); max-width: 17em; color: var(--green); }
 .hero .lead { font-size: 1.3rem; color: var(--muted); max-width: 36em; margin: 18px 0 28px; }
 .search { display: flex; gap: 12px; max-width: 720px; }
