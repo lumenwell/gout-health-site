@@ -26,7 +26,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(92px + env(safe-area-inset-top, 0px)); }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 1.15rem; line-height: 1.75; }
-h1, h2, h3, .logo { font-family: Fraunces, Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
+h1, h2, h3 { font-family: Fraunces, Georgia, "Times New Roman", serif; line-height: 1.25; margin: 0; }
 a { color: var(--green); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
@@ -35,71 +35,35 @@ a { color: var(--green); }
 
 /* Header đồng bộ StillWell */
 .sw-hd {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 50;
-  background: var(--bg);
-  border-bottom: 2px solid var(--line);
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--bg); border-bottom: 2px solid var(--line);
 }
 .sw-hd-in {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  max-width: 1140px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .sw-brand {
-  font-family: Fraunces, Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--green);
-  text-decoration: none;
-  line-height: 1.15;
+  font-family: Fraunces, Georgia, serif; font-size: 1.35rem; font-weight: 700;
+  color: var(--green); text-decoration: none; line-height: 1.15;
 }
 .sw-brand span {
-  display: block;
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
+  display: block; font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
 }
-.sw-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.sw-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .sw-nav a {
-  padding: 8px 12px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--ink);
-  white-space: nowrap;
+  padding: 8px 12px; border-radius: 8px; text-decoration: none;
+  font-weight: 600; font-size: 1rem; color: var(--ink); white-space: nowrap;
 }
 .sw-nav a:hover { background: var(--soft); color: var(--green); }
-.sw-nav a.sw-fb {
-  background: var(--green);
-  color: var(--on-green);
-  padding: 9px 16px;
-  margin-left: 6px;
-}
+.sw-nav a.sw-fb { background: var(--green); color: var(--on-green); padding: 9px 16px; margin-left: 6px; }
 .sw-nav a.sw-fb:hover { background: var(--green-d); }
 .menu-btn { display: none; min-height: 44px; background: none; border: 2px solid var(--line); border-radius: 8px; padding: 0 14px; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
 
 /* Breadcrumb chuẩn 1 hàng */
 .sw-crumb {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0 14px;
-  font-size: 0.98rem;
-  color: var(--muted);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 22px 0 14px; font-size: 0.98rem; color: var(--muted);
 }
 .sw-crumb a { color: var(--green); text-decoration: none; font-weight: 600; }
 .sw-crumb a:hover { text-decoration: underline; }
@@ -124,14 +88,8 @@ a { color: var(--green); }
 .toc2 a:hover { text-decoration: underline; }
 
 .foodimg {
-  margin: 20px auto;
-  width: 100%;
-  max-width: 480px;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--soft);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin: 20px auto; width: 100%; max-width: 480px; aspect-ratio: 16 / 10;
+  border-radius: 10px; overflow: hidden; background: var(--soft); box-shadow: 0 2px 8px rgba(0,0,0,.05);
 }
 .foodimg img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
 @media (min-width: 680px) {
@@ -178,7 +136,6 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .refs li { margin: 10px 0; }
 .refs a { word-break: break-word; }
 
-/* Khối đọc tiếp ngay trong bài */
 .related { margin-top: 38px; padding-top: 22px; border-top: 2px solid var(--line); clear: both; }
 .related h2 { margin: 0 0 14px; font-size: 1.5rem; }
 .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
@@ -235,14 +192,14 @@ footer a { color: #ffe9a3; }
     <span class="tag">Diet &amp; Nutrition</span>
     <h1>12 Low-Purine Foods That May Help Lower Uric Acid</h1>
     <p class="byline">By the StillWell editorial team &middot; Updated December 11, 2026 &middot; 9 min read</p>
-    <p>If you live with gout, you have probably been told to watch what you eat. The good news is that many everyday foods are naturally low in purines, the compounds your body turns into uric acid, and research suggests some of them may help support healthier uric acid levels and fewer flares.</p>
+    <p>If you live with gout, you have probably been told to watch what you eat. The good news is that many everyday foods are naturally low in purines, the compounds your body turns into uric acid, and research suggests some of them may help support healthier uric acid levels and fewer flares. Here are 12 low-purine foods worth adding to your plate, simple ways to enjoy them, a quick chart of foods to eat and limit, and the medical sources behind this guide.</p>
 
     <div class="keybox">
       <h2>Key Takeaways</h2>
       <ul>
-        <li><strong>Food is one piece of the puzzle.</strong> A plant-forward, low-purine eating pattern is linked in research to a lower risk of gout.</li>
-        <li><strong>Some foods have stronger evidence.</strong> Tart cherries, low-fat dairy and vegetable-rich meals lead the research.</li>
-        <li><strong>Food does not replace medicine.</strong> Talk with your doctor before changing diet or starting supplements.</li>
+        <li><strong>Food is one piece of the puzzle.</strong> Your body makes much of its own uric acid, but a plant-forward, low-purine eating pattern is linked in research to a lower risk of gout.</li>
+        <li><strong>Some foods have more research behind them.</strong> Tart cherries, low-fat dairy and vegetable-rich meals have the strongest evidence. Others on this list are included for their low purine content and overall nutrition.</li>
+        <li><strong>Food does not replace medicine.</strong> Talk with your doctor before making big diet changes or starting supplements.</li>
       </ul>
     </div>
 
@@ -254,3 +211,178 @@ footer a { color: #ffe9a3; }
         <li><a href="#tips">Simple tips and when to see a doctor</a></li>
         <li><a href="#faq">Frequently asked questions</a></li>
         <li><a href="#sources">Sources</a></li>
+      </ul>
+    </div>
+
+    <h2 id="why">How Food Affects Uric Acid</h2>
+    <p>Uric acid forms when your body breaks down purines, which are found in your own cells and in many foods. When levels stay high, sharp crystals can form in a joint and trigger a painful gout flare. Diet is not the only cause, since genes, kidney function, medicines and weight also play a role.</p>
+    <p>The American College of Rheumatology’s 2020 gout guideline conditionally recommends limiting purine-rich foods, alcohol and high-fructose corn syrup, and losing weight if you are overweight. Large studies have also found that meat and seafood are linked to a higher risk of gout, while purine-rich vegetables are not, and low-fat dairy appears protective.</p>
+
+    <h2 id="foods">The 12 Foods</h2>
+
+    <h3>1. Tart Cherries</h3>
+    <figure class="foodimg"><img src="../images/1.jpg" alt="Fresh tart cherries" onerror="this.parentNode.style.display='none'"></figure>
+    <p>Tart cherries are the most studied food for gout. In a 2012 study of 633 people with gout, eating cherries or taking cherry extract over a two-day period was linked to a 35% lower risk of a gout attack, with the strongest link at about three servings. Cherries contain anthocyanins, plant pigments with antioxidant and anti-inflammatory properties, and small studies suggest they may help lower uric acid. This was an observational study, so cherries are best seen as a helpful addition, not a treatment.</p>
+    <p class="how"><strong>How to enjoy:</strong> About &frac12; cup (10 to 12) of fresh or frozen tart cherries, or unsweetened tart cherry juice, a few times a week. Watch for added sugar in juices and dried cherries.</p>
+
+    <h3>2. Coffee</h3>
+    <p>In a 12-year study of nearly 46,000 men, those who drank four to five cups of coffee a day had about a 40% lower risk of developing gout than non-drinkers, with smaller drops at lower intakes. Researchers think antioxidants such as chlorogenic acid, and coffee’s effect on insulin, may play a role. The study followed men without gout, so it does not prove coffee treats the condition.</p>
+    <p class="how"><strong>How to enjoy:</strong> If you already like coffee, there is no need to give it up. Keep it plain or lightly sweetened. Do not start or increase coffee for gout without asking your doctor, especially if you are pregnant or have high blood pressure or heart rhythm problems.</p>
+
+    <h3>3. Low-Fat Dairy</h3>
+    <figure class="foodimg"><img src="../images/3.jpg" alt="Low-fat milk and yogurt" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>
+    <p>In a study of more than 47,000 men, those who ate the most dairy had about a 44% lower risk of gout than those who ate the least, and low-fat dairy showed the clearest benefit. Milk proteins may help the kidneys remove uric acid, though researchers are still working out exactly how.</p>
+    <p class="how"><strong>How to enjoy:</strong> A cup of skim or 1% milk or plain yogurt once or twice a day. Choose unsweetened options, or lactose-free milk if regular milk upsets your stomach.</p>
+
+    <h3>4. Citrus Fruits</h3>
+    <p>Oranges, lemons, limes and grapefruit are low in purines and rich in vitamin C. Some research links higher vitamin C intake with lower uric acid, but the ACR guideline conditionally advises against starting vitamin C supplements for gout, so it is wiser to get it from whole foods.</p>
+    <p class="how"><strong>How to enjoy:</strong> Squeeze lemon or lime into water, or snack on an orange. Grapefruit can interact with some medicines, so check with your pharmacist first.</p>
+
+    <h3>5. Leafy Greens</h3>
+    <figure class="foodimg"><img src="../images/5.jpg" alt="Leafy green vegetables" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>
+    <p>Kale, romaine, arugula and bok choy are low in purines and provide fiber, folate and magnesium. Even vegetables with moderate purine levels, such as spinach, were not linked to a higher risk of gout in large studies, so there is no need to avoid greens.</p>
+    <p class="how"><strong>How to enjoy:</strong> A big handful in salads, soups or smoothies each day. If you take warfarin, keep your vitamin K intake steady and talk to your doctor.</p>
+
+    <h3>6. Berries</h3>
+    <p>Strawberries, blueberries, raspberries and blackberries are low in purines and supply vitamin C and anthocyanins. Research on berries and gout specifically is limited, so think of them as a smart swap for sugary desserts that supports an overall healthy pattern.</p>
+    <p class="how"><strong>How to enjoy:</strong> &frac12; to 1 cup on oatmeal or plain yogurt. Frozen berries without added sugar work just as well.</p>
+
+    <aside class="card top pbox" aria-label="Product suggestion">
+      <span class="badge">Top Pick</span>
+      <h3>Natural Option to Consider: Tart Cherry Extract Capsules</h3>
+      <p class="best">Best for: getting tart cherry support year-round</p>
+      <p>Fresh tart cherries can be hard to find. Capsules are a convenient, sugar-free way to include them in your routine.</p>
+      <ul class="pros">
+        <li>Concentrated tart cherry with no added sugar</li>
+        <li>Easy to fit into a daily routine</li>
+        <li>Look for third-party tested brands</li>
+      </ul>
+      <a class="btn primary" href="../index.html#products">See Featured Guides &amp; Support</a>
+      <p class="note" style="margin:0">Ask your doctor before starting any supplement. Affiliate links may earn a commission at no extra cost to you.</p>
+    </aside>
+
+    <h3>7. Whole Grains</h3>
+    <figure class="foodimg"><img src="../images/7.jpg" alt="Whole grains such as oats and brown rice" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>
+    <p>Oats, brown rice, quinoa and whole-wheat bread are staples of the DASH-style eating pattern, which was linked to about a 32% lower risk of gout in a large study of men. Their fiber supports steady blood sugar and healthy weight, both important in gout. A few concentrated products, such as wheat germ and bran, contain more purines, so there is no need to overdo them.</p>
+    <p class="how"><strong>How to enjoy:</strong> Swap white bread, rice and pasta for whole-grain versions, and start your day with plain oatmeal.</p>
+
+    <h3>8. Eggs</h3>
+    <p>Eggs are low in purines and provide high-quality protein, which makes them an easy swap for red meat or organ meat at breakfast or lunch.</p>
+    <p class="how"><strong>How to enjoy:</strong> Boiled, poached or scrambled with vegetables in olive oil. If you have high cholesterol or heart disease, ask your doctor how many eggs fit your plan.</p>
+
+    <h3>9. Nuts and Seeds</h3>
+    <p>Almonds, walnuts, pumpkin seeds and sunflower seeds are low in purines and offer plant protein, healthy fats and magnesium. Nuts are a core part of the DASH pattern linked to lower gout risk.</p>
+    <p class="how"><strong>How to enjoy:</strong> A small handful (about 1 ounce) of unsalted nuts or seeds as a snack. They are calorie-dense, so keep portions modest, and skip them if you have a nut allergy.</p>
+
+    <h3>10. Bell Peppers</h3>
+    <p>Red, yellow and orange bell peppers are very low in purines and among the richest vegetable sources of vitamin C, with few calories.</p>
+    <p class="how"><strong>How to enjoy:</strong> Raw strips with hummus, roasted in the oven, or tossed into a vegetable stir-fry.</p>
+
+    <h3>11. Flaxseeds</h3>
+    <p>Flaxseeds are low in purines and supply fiber and plant omega-3 fats (ALA) that may help calm inflammation. Direct research on flaxseed and uric acid in people with gout is limited, so treat them as a supportive food rather than a remedy.</p>
+    <p class="how"><strong>How to enjoy:</strong> Stir 1 to 2 tablespoons of ground flaxseed into oatmeal, yogurt or smoothies, and drink extra water. Ask your doctor if you take medicines, since extra fiber can affect how some are absorbed.</p>
+
+    <h3>12. Olive Oil</h3>
+    <figure class="foodimg"><img src="../images/12.jpg" alt="Extra virgin olive oil" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>
+    <p>Extra virgin olive oil replaces saturated fats and contains polyphenols with anti-inflammatory potential. It is central to Mediterranean-style eating, which supports heart health and a healthy weight. Evidence on olive oil and uric acid specifically is limited.</p>
+    <p class="how"><strong>How to enjoy:</strong> Drizzle 1 to 2 tablespoons over salads or cooked vegetables instead of butter. It is calorie-dense, so measure rather than pour.</p>
+
+    <h2 id="chart">Foods to Eat vs. Foods to Limit</h2>
+    <p>Use this quick chart as a starting point. Everyone’s needs differ, so ask your doctor or a registered dietitian to tailor it to you.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Foods to eat versus foods to limit">
+      <table>
+        <thead><tr><th>Category</th><th>Foods to Eat</th><th class="lim">Foods to Limit</th></tr></thead>
+        <tbody>
+          <tr><td>Fruits</td><td>Tart cherries, berries, citrus, apples</td><td>Juices and drinks with added sugar</td></tr>
+          <tr><td>Vegetables</td><td>Leafy greens, bell peppers, carrots, cucumbers, tomatoes</td><td>Fried or heavily creamed vegetable dishes</td></tr>
+          <tr><td>Dairy</td><td>Skim or 1% milk, plain low-fat yogurt</td><td>Full-fat dairy, ice cream</td></tr>
+          <tr><td>Protein</td><td>Eggs, tofu, small portions of poultry, beans in moderation</td><td>Organ meats, large portions of red meat, sardines, anchovies, shellfish</td></tr>
+          <tr><td>Grains</td><td>Oats, brown rice, quinoa, whole-wheat bread</td><td>White bread, pastries, sweetened cereals</td></tr>
+          <tr><td>Drinks</td><td>Water, coffee in moderation, herbal tea</td><td>Beer, spirits, sodas sweetened with sugar or high-fructose corn syrup</td></tr>
+          <tr><td>Fats and snacks</td><td>Olive oil, unsalted nuts and seeds</td><td>Fried foods, sweets and desserts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="tips">Simple Tips and When to See a Doctor</h2>
+    <ul class="plain">
+      <li>Drink plenty of water throughout the day, which helps your kidneys clear uric acid.</li>
+      <li>Build meals around vegetables, whole grains and low-fat dairy, in the style of the DASH diet.</li>
+      <li>Limit alcohol, especially beer, and sugary drinks.</li>
+      <li>If you are overweight, aim for gradual weight loss. Crash diets and fasting can sometimes trigger flares.</li>
+    </ul>
+    <div class="callout"><p><strong>Talk to your doctor.</strong> Diet can support treatment but often does not replace it. See a doctor for sudden, severe joint pain, repeated flares, or if you have kidney disease or take diuretics or low-dose aspirin. Ask about a blood uric acid test, since the ACR guideline uses a target of below 6 mg/dL for people on urate-lowering medicine.</p></div>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+    <details><summary>Can diet alone lower uric acid?</summary><p>For some people, diet changes help, but many need medicine to reach a healthy uric acid level because the body makes much of its own. Think of food as a helpful partner to your treatment plan.</p></details>
+    <details><summary>Do I have to avoid every food that contains purines?</summary><p>No. Most foods contain some purines. Large studies show the main concerns are meat, seafood, alcohol and sugary drinks, while purine-rich vegetables have not been linked to a higher risk.</p></details>
+    <details><summary>How soon might I notice a difference?</summary><p>It varies. Changes in uric acid and flares usually build over weeks to months, so ask your doctor about re-checking your levels after you adjust your diet.</p></details>
+
+    <h2>The Bottom Line</h2>
+    <p>A low-purine, plant-forward diet with tart cherries, low-fat dairy, vegetables, whole grains and healthy fats may help support healthier uric acid levels and fewer flares. Small, steady changes work best, and they work best alongside the guidance of your healthcare team.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="refs">
+      <li>FitzGerald JD, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. <em>Arthritis Care Res.</em> 2020;72(6):744&ndash;760. <a href="https://pubmed.ncbi.nlm.nih.gov/32391934/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/32391934</a></li>
+      <li>Zhang Y, et al. Cherry consumption and the risk of recurrent gout attacks. <em>Arthritis Rheum.</em> 2012;64(12):4004&ndash;4011. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3510330/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3510330</a></li>
+      <li>Choi HK, et al. Purine-rich foods, dairy and protein intake, and the risk of gout in men. <em>N Engl J Med.</em> 2004;350(11):1093&ndash;1103. <a href="https://pubmed.ncbi.nlm.nih.gov/15014182/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/15014182</a></li>
+      <li>Choi HK, Willett W, Curhan G. Coffee consumption and risk of incident gout in men: a prospective study. <em>Arthritis Rheum.</em> 2007;56(6):2049&ndash;2055. <a href="https://pubmed.ncbi.nlm.nih.gov/17530645/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/17530645</a></li>
+      <li>Rai SK, et al. The DASH diet, Western diet, and risk of gout in men: prospective cohort study. <em>BMJ.</em> 2017;357:j1794. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5423545/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC5423545</a></li>
+      <li>Centers for Disease Control and Prevention. Gout. <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">cdc.gov/arthritis/gout</a></li>
+      <li>National Institute of Arthritis and Musculoskeletal and Skin Diseases. Gout. <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">niams.nih.gov/health-topics/gout</a></li>
+    </ol>
+
+    <section class="related" aria-label="Keep reading">
+      <h2>Keep Reading</h2>
+      <div class="related-grid">
+        <a class="related-card" href="hidden-gout-triggers-drinks-sauces.html">
+          <span class="related-tag">Diet &amp; Nutrition</span>
+          <span class="related-title">Hidden Gout Triggers: Drinks &amp; Sauces</span>
+          <span class="related-meta">7 min read</span>
+        </a>
+        <a class="related-card" href="morning-circulation-whole-food-habits.html">
+          <span class="related-tag">Natural Remedies</span>
+          <span class="related-title">Morning Circulation &amp; Whole-Food Habits</span>
+          <span class="related-meta">8 min read</span>
+        </a>
+        <a class="related-card" href="gentle-daily-habits-for-arthritis-joint-pain.html">
+          <span class="related-tag">Pain Relief</span>
+          <span class="related-title">Gentle Daily Habits to Ease Arthritis Joint Pain</span>
+          <span class="related-meta">7 min read</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <span class="f-brand">StillWell</span>
+      <a class="btn primary" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Visit Our Facebook Page</a>
+    </div>
+    <div class="disc">
+      <h3>Medical Disclaimer</h3>
+      <p>The information on StillWell is provided for educational and informational purposes only and is not medical advice. It is not a substitute for professional diagnosis, treatment, or the advice of your physician or other qualified health provider.</p>
+      <p><strong>Affiliate disclosure:</strong> Some links on this site are affiliate links, and we may earn a commission from qualifying purchases at no extra cost to you.</p>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> StillWell. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById("menu-btn");
+  const nav = document.getElementById("sw-nav");
+  if (btn && nav) {
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  const yr = document.getElementById("year");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
