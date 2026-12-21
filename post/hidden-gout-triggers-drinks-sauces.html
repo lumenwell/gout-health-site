@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares</title>
+  <title>Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares | StillWell</title>
   <meta name="description" content="Even after cutting red meat and beer, hidden fructose, concentrated broths, and everyday sauces can push uric acid up. Learn how to spot them and swap smarter.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
   <style>
     :root{
       --bg:#f6f7f5;
@@ -21,7 +22,7 @@
     *{box-sizing:border-box}
     body{
       margin:0;
-      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
       background:var(--bg);
       color:var(--ink);
       line-height:1.7;
@@ -29,12 +30,41 @@
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
 
-    .wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
-    .topbar{
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    /* Header đồng bộ StillWell */
+    .sw-hd{
+      position:sticky;top:0;z-index:50;
+      background:var(--paper);border-bottom:1px solid var(--line);
+    }
+    .sw-hd-in{
+      max-width:1140px;margin:0 auto;padding:12px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    }
+    .sw-brand{
+      font-family:Fraunces,Georgia,serif;font-size:1.3rem;font-weight:700;
+      color:var(--accent);text-decoration:none;line-height:1.15;
+    }
+    .sw-brand span{
+      display:block;font-family:"Source Sans 3",system-ui,sans-serif;
+      font-size:0.8rem;font-weight:600;color:var(--muted);
+    }
+    .sw-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .sw-nav a{
+      padding:7px 11px;border-radius:8px;text-decoration:none;
+      font-weight:600;font-size:0.95rem;color:var(--ink);white-space:nowrap;
+    }
+    .sw-nav a:hover{background:var(--accent-soft);color:var(--accent)}
+    .sw-nav a.sw-fb{background:var(--accent);color:#fff;padding:8px 14px;margin-left:4px}
+    .menu-btn{
+      display:none;min-height:40px;background:none;border:1px solid var(--line);
+      border-radius:8px;padding:0 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;
+    }
+
+    .wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px}
+    .sw-crumb{
+      display:flex;align-items:center;gap:8px;flex-wrap:wrap;
       margin-bottom:14px;font-size:14px;color:var(--muted);
     }
-    .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .sw-crumb .sep{color:var(--muted);user-select:none}
 
     .art{
       background:var(--paper);
@@ -49,7 +79,7 @@
       color:var(--accent);background:var(--accent-soft);
       padding:5px 10px;border-radius:999px;margin-bottom:10px;
     }
-    h1{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-.02em}
+    h1{font-family:Fraunces,Georgia,serif;margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-.02em}
     .meta{color:var(--muted);font-size:14px;margin-bottom:18px}
     .lead{font-size:17px;color:#2c3a33;margin:0 0 18px}
 
@@ -64,8 +94,8 @@
     .keybox ul{margin:0;padding-left:18px}
     .keybox li{margin:4px 0}
 
-    h2{margin:28px 0 10px;font-size:22px;line-height:1.3;border-bottom:1px solid var(--line);padding-bottom:6px}
-    h3{margin:22px 0 8px;font-size:18px;line-height:1.35;color:#17382c}
+    h2{font-family:Fraunces,Georgia,serif;margin:28px 0 10px;font-size:22px;line-height:1.3;border-bottom:1px solid var(--line);padding-bottom:6px}
+    h3{font-family:Fraunces,Georgia,serif;margin:22px 0 8px;font-size:18px;line-height:1.35;color:#17382c}
     p{margin:0 0 14px}
 
     .foodimg{
@@ -99,7 +129,7 @@
         margin:4px 24px 16px 0;
         clear:left;
       }
-      .art h2,.art h3,.pbox,.tablewrap,.keybox,.callout,.faq,.foot{
+      .art h2,.art h3,.pbox,.tablewrap,.keybox,.callout,.faq,.related,.foot{
         clear:both;
       }
     }
@@ -148,22 +178,57 @@
     .faq summary{cursor:pointer;font-weight:700}
     .faq p{margin:8px 0 0;color:#33413a}
 
+    /* Khối đọc tiếp ngay trong bài */
+    .related{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+    .related h2{margin:0 0 12px;font-size:19px;border-bottom:none;padding-bottom:0}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .related-card{
+      display:block;border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+      background:#fcfdfb;color:var(--ink);text-decoration:none;
+    }
+    .related-card:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+    .related-tag{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+    .related-title{display:block;font-weight:700;font-size:14.5px;line-height:1.35}
+    .related-meta{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
     .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+    @media (max-width:860px){
+      .menu-btn{display:block}
+      .sw-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-top:6px}
+      .sw-nav.open{display:flex}
+      .sw-nav a.sw-fb{margin-left:0;text-align:center}
+    }
     @media (max-width:600px){
       .art{padding:18px 15px 24px}
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="crumb">
-        <a href="../index.html">Home</a>
-        <span>/</span>
-        <span>Diet &amp; Nutrition</span>
-      </div>
-      <div>7 min read</div>
+  <header class="sw-hd">
+    <div class="sw-hd-in">
+      <a class="sw-brand" href="../index.html">StillWell<span>Calm habits &amp; relief</span></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sw-nav">Menu</button>
+      <nav class="sw-nav" id="sw-nav" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#diet">Diet &amp; Nutrition</a>
+        <a href="../index.html#remedies">Natural Remedies</a>
+        <a href="../index.html#pain">Pain Relief</a>
+        <a href="../index.html#products">Products</a>
+        <a class="sw-fb" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Follow on Facebook</a>
+      </nav>
     </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="sw-crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../index.html#diet">Diet &amp; Nutrition</a>
+      <span class="sep">/</span>
+      <span>Hidden Gout Triggers</span>
+      <span class="sep">&middot;</span>
+      <span>7 min read</span>
+    </nav>
 
     <article class="art">
       <span class="kicker">Diet &amp; Nutrition</span>
@@ -294,11 +359,45 @@
         </details>
       </div>
 
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep Reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="morning-circulation-whole-food-habits.html">
+            <span class="related-tag">Natural Remedies</span>
+            <span class="related-title">Morning Circulation &amp; Whole-Food Habits</span>
+            <span class="related-meta">8 min read</span>
+          </a>
+          <a class="related-card" href="gentle-daily-habits-for-arthritis-joint-pain.html">
+            <span class="related-tag">Pain Relief</span>
+            <span class="related-title">Gentle Daily Habits to Ease Arthritis Joint Pain</span>
+            <span class="related-meta">7 min read</span>
+          </a>
+          <a class="related-card" href="12-low-purine-foods.html">
+            <span class="related-tag">Diet &amp; Nutrition</span>
+            <span class="related-title">12 Low-Purine Foods That May Help Lower Uric Acid</span>
+            <span class="related-meta">9 min read</span>
+          </a>
+        </div>
+      </section>
+
       <div class="foot">
         Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC – Gout</a> &middot; <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS (NIH) – Gout</a>.<br>
         Educational reference only; not a substitute for personalized medical advice. Links to our recommended section may earn an affiliate commission at no extra cost to you.
       </div>
     </article>
   </div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("menu-btn");
+      const nav = document.getElementById("sw-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", () => {
+          const open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
