@@ -382,3 +382,120 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     hero: "images/hero-main.png",
     veg: "",
     cherry: "",
+    water: "",
+    leaf: "",
+    supplement: "images/supplements/circo2.jpg",
+    test: "images/supplements/power-foods.png",
+    cream: "images/supplements/smoothie-diet.png"
+  };
+  var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
+  var BG = {
+    cherry: ["#fde1e3", "#fff4e0"], veg: ["#d9efd8", "#f3fbe9"], water: ["#dff2f0", "#fffbe0"], leaf: ["#e3f1e5", "#fff6d6"],
+    hero: ["#dcefdc", "#fff6d6"], supplement: ["#f3f7e8", "#e0efe4"], test: ["#e6f0f4", "#eef7ef"], cream: ["#fdf3dc", "#e3f2e6"]
+  };
+  var S = {
+    cherry: '<path d="M165 40C150 70 130 100 118 128M165 40C175 75 190 100 198 125" stroke="#3f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M165 40q38-26 66-6q-30 26-66 6z" fill="#3f8f5b"/><circle cx="118" cy="146" r="30" fill="#b3202f"/><circle cx="200" cy="144" r="30" fill="#c2283a"/><circle cx="108" cy="136" r="7" fill="#fff" opacity=".45"/><circle cx="190" cy="134" r="7" fill="#fff" opacity=".45"/>',
+    veg: '<path d="M52 168L118 98L138 118Z" fill="#f08a24"/><path d="M118 98q-8-26 6-34M118 98q4-28 26-30" stroke="#3f7d4f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="156" y="112" width="18" height="46" rx="6" fill="#8fc58f"/><circle cx="165" cy="92" r="22" fill="#3f8f5b"/><circle cx="142" cy="106" r="17" fill="#4aa06a"/><circle cx="188" cy="106" r="17" fill="#4aa06a"/><circle cx="238" cy="130" r="32" fill="#d94b3d"/><path d="M226 100q12 10 24 0q-6 14-12 14q-6 0-12-14z" fill="#3f8f5b"/>',
+    water: '<path d="M108 52h104l-10 112q-1 10-11 10h-62q-10 0-11-10z" fill="#fff" fill-opacity=".7" stroke="#8cc7bc" stroke-width="4"/><path d="M112 82h96l-6 80q-1 8-10 8h-64q-9 0-10-8z" fill="#bfe6df" fill-opacity=".8"/><circle cx="206" cy="58" r="28" fill="#f6d44d" stroke="#e7b81c" stroke-width="4"/><path d="M206 30v56M178 58h56M186 38l40 40M226 38l-40 40" stroke="#fff3a8" stroke-width="3"/><ellipse cx="138" cy="66" rx="16" ry="8" fill="#4aa06a" transform="rotate(-25 138 66)"/><ellipse cx="156" cy="58" rx="14" ry="7" fill="#3f8f5b" transform="rotate(20 156 58)"/>',
+    leaf: '<path d="M70 160C60 90 110 40 190 36c4 80-40 128-120 124z" fill="#4aa06a"/><path d="M70 160C100 110 140 78 180 50" stroke="#e9f5ea" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M190 170c-6-50 20-90 70-104c10 52-14 92-70 104z" fill="#7cc496"/>',
+    hero: '<path d="M62 118h196q-8 62-98 62t-98-62z" fill="#c58b52"/><rect x="56" y="110" width="208" height="14" rx="7" fill="#d9a066"/><circle cx="112" cy="98" r="24" fill="#e8553d"/><circle cx="160" cy="84" r="28" fill="#f6c445"/><circle cx="210" cy="100" r="22" fill="#6bb36f"/><circle cx="136" cy="102" r="18" fill="#b3202f"/><path d="M160 56q22-24 46-14q-16 22-46 14z" fill="#3f8f5b"/><path d="M96 74q-18-18-4-34q16 16 4 34z" fill="#4aa06a"/>',
+    supplement: '<rect x="124" y="70" width="72" height="104" rx="14" fill="#1e5a3c"/><rect x="130" y="46" width="60" height="28" rx="7" fill="#f2c94c"/><rect x="134" y="104" width="52" height="44" rx="7" fill="#fff6d6"/><circle cx="160" cy="126" r="10" fill="#b3202f"/><rect x="214" y="140" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(-20 229 147)"/><rect x="236" y="120" width="30" height="14" rx="7" fill="#7cc496" transform="rotate(25 251 127)"/><rect x="66" y="146" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(15 81 153)"/>',
+    test: '<rect x="112" y="30" width="96" height="140" rx="12" fill="#1e5a3c"/><rect x="124" y="44" width="72" height="112" rx="6" fill="#fff6d6"/><path d="M136 74h48M136 96h36" stroke="#1e5a3c" stroke-width="6" stroke-linecap="round"/><circle cx="152" cy="130" r="12" fill="#4aa06a"/><circle cx="174" cy="126" r="8" fill="#f2c94c"/>',
+    cream: '<path d="M126 68h68l-10 96q-1 10-11 10h-26q-10 0-11-10z" fill="#fff" fill-opacity=".8" stroke="#1e5a3c" stroke-width="4"/><path d="M130 92h60l-6 70q-1 7-9 7h-30q-8 0-9-7z" fill="#4aa06a"/><path d="M160 92l18-50" stroke="#f2c94c" stroke-width="6" stroke-linecap="round"/><circle cx="144" cy="118" r="8" fill="#fff6d6" opacity=".8"/>'
+  };
+  function art(k) {
+    var c = BG[k];
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/>' + S[k] + '</svg>');
+  }
+  function pic(k) {
+    var alts = {
+      supplement: "CircO2 Nitric Oxide Booster – 30 Quick-Dissolve Tabs",
+      test: "The Encyclopedia of Power Foods – digital nutrition guide",
+      cream: "The Official Smoothie Diet 21-Day Program – digital guide"
+    };
+    var alt = alts[k] || "";
+    return '<img src="' + (PHOTOS[k] || art(k)) + '" alt="' + alt + '" loading="lazy" decoding="async" data-k="' + k + '">';
+  }
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.dataset.k && !t.dataset.f) { t.dataset.f = "1"; t.src = art(t.dataset.k); }
+  }, true);
+  document.querySelectorAll("[data-slot]").forEach(function (f) { f.innerHTML = pic(f.getAttribute("data-slot")); });
+
+  var topics = ["All"].concat(data.map(function (d) { return d[0]; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
+  var topic = "All", query = "";
+  var list = document.getElementById("articles"), empty = document.getElementById("empty");
+  var filters = document.getElementById("filters"), q = document.getElementById("q");
+  var hashMap = { "#diet": "Diet & Nutrition", "#remedies": "Natural Remedies", "#pain": "Pain Relief" };
+  var topicIdMap = { "Diet & Nutrition": "diet", "Natural Remedies": "remedies", "Pain Relief": "pain" };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function render() {
+    var n = 0, html = "";
+    data.forEach(function (d, i) {
+      var hay = (d[0] + " " + d[2] + " " + d[3]).toLowerCase();
+      if ((topic === "All" || d[0] === topic) && hay.indexOf(query) !== -1) {
+        n++;
+        var fallbackKey = KEYS[i % KEYS.length] || "leaf";
+        var imgTag = d[5]
+          ? '<img src="' + esc(d[5]) + '" alt="' + esc(d[2]) + '" loading="lazy" decoding="async" data-k="' + fallbackKey + '">'
+          : pic(fallbackKey);
+        html += '<article class="card"><figure class="img">' + imgTag + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + esc(d[4] || "#") + '">Read More</a></article>';
+      }
+    });
+    list.innerHTML = html;
+    empty.style.display = n ? "none" : "block";
+  }
+  function drawFilters() {
+    filters.innerHTML = topics.map(function (t) {
+      var idAttr = topicIdMap[t] ? ' id="' + topicIdMap[t] + '"' : '';
+      return '<button type="button"' + idAttr + ' aria-pressed="' + (t === topic) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join("");
+  }
+  function applyHash() {
+    var mapped = hashMap[location.hash.toLowerCase()];
+    if (mapped) {
+      topic = mapped;
+      drawFilters();
+      render();
+      document.getElementById("remedies").scrollIntoView();
+    }
+  }
+  filters.addEventListener("click", function (e) {
+    var t = e.target.getAttribute("data-t");
+    if (t) { topic = t; drawFilters(); render(); }
+  });
+  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var mapped = hashMap[a.getAttribute("href").toLowerCase()];
+      if (mapped) { topic = mapped; drawFilters(); render(); }
+    });
+  });
+  window.addEventListener("hashchange", applyHash);
+  q.addEventListener("input", function () { query = q.value.trim().toLowerCase(); render(); });
+  document.getElementById("sform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    query = q.value.trim().toLowerCase();
+    render();
+    document.getElementById("remedies").scrollIntoView();
+  });
+  document.getElementById("reset").addEventListener("click", function (e) {
+    e.preventDefault(); q.value = ""; query = ""; topic = "All"; drawFilters(); render();
+  });
+  drawFilters();
+  render();
+  applyHash();
+
+  var btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
