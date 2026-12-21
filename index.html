@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home Remedies for Gout & Arthritis</title>
-<meta name="claude:search" content="Homepage of a US-focused health website about natural home remedies for gout and arthritis. It has a large article search bar, topic-tagged articles with read times, a Top Pick product comparison with pros and Amazon buttons, a short gout guide, and a footer with a Facebook link and medical disclaimer. Large readable type in deep green, pale yellow and white, similar to Verywell Health and Dr. Axe.">
+<title>StillWell — Calm Habits &amp; Evidence-Informed Joint Comfort</title>
+<meta name="claude:search" content="Homepage of StillWell, a US-focused health website about calm habits, whole-food nutrition, and natural home remedies for gout and arthritis. Large readable type in deep green, pale yellow and white.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root {
@@ -37,7 +37,8 @@ a { color: inherit; }
 
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); border-bottom: 2px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
-.logo { font-size: 1.2rem; font-weight: 700; color: var(--green); text-decoration: none; max-width: 14em; }
+.logo { font-size: 1.35rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.logo span { display: block; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 nav ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
 nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 nav a:hover { background: var(--soft); }
@@ -113,7 +114,6 @@ section { padding: 80px 0; }
 .pros li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
 .note { margin: 28px 0 0; font-size: 1rem; color: var(--muted); }
 
-/* Khung ảnh chung cho mọi sản phẩm ở #products */
 #products .card > .img {
   margin: -26px -26px 6px;
   border-radius: 14px 14px 0 0;
@@ -150,6 +150,7 @@ footer { background: #173a29; color: #e1ece5; padding: 56px 0 40px; font-size: 1
 footer a { color: #ffe9a3; }
 .fcols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 footer .logo { color: #fff; }
+footer .logo span { color: #c7d9ce; }
 footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3; text-decoration: none; }
 .disc { background: rgba(255,255,255,.07); border-radius: 14px; padding: 24px; }
 .disc h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; }
@@ -177,14 +178,15 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 <a class="skip" href="#remedies">Skip to articles</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#home">Home Remedies for Gout &amp; Arthritis</a>
+    <a class="logo" href="#home">StillWell<span>Calm habits &amp; relief</span></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#remedies">Remedies &amp; Blog</a></li>
-        <li><a href="#products">Recommended Products</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#diet">Diet</a></li>
+        <li><a href="#remedies">Remedies</a></li>
+        <li><a href="#pain">Pain Relief</a></li>
+        <li><a href="#products">Products</a></li>
         <li><a class="fb" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Follow on Facebook</a></li>
       </ul>
     </nav>
@@ -194,20 +196,21 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 <main id="home">
   <div class="hero">
     <div class="wrap">
-      <div class="hero-grid"><div>
-      <h1>Natural, research-informed relief for gout and arthritis</h1>
-      <p class="lead">Search easy-to-read guides on foods, habits and gentle home remedies that may help you feel more comfortable, always alongside your doctor’s advice.</p>
-      <form class="search" id="sform" role="search">
-        <label for="q" style="position:absolute;left:-999px">Search articles</label>
-        <input id="q" type="search" placeholder="Try “tart cherry”, “uric acid” or “knee pain”" autocomplete="off">
-        <button class="btn primary" type="submit">Search Articles</button>
-      </form>
-      </div>
-      <figure class="img hero-img" data-slot="hero"></figure>
+      <div class="hero-grid">
+        <div>
+          <h1>Calm, research-informed relief for gout and joint stiffness</h1>
+          <p class="lead">Evidence-informed guides on hidden triggers, morning circulation, low-purine nutrition, and gentle home habits—always alongside your doctor’s advice.</p>
+          <form class="search" id="sform" role="search">
+            <label for="q" style="position:absolute;left:-999px">Search articles</label>
+            <input id="q" type="search" placeholder="Try “fructose”, “circulation” or “knee pain”" autocomplete="off">
+            <button class="btn primary" type="submit">Search Articles</button>
+          </form>
+        </div>
+        <figure class="img hero-img" data-slot="hero"></figure>
       </div>
       <ul class="tips">
         <li><b>Based on research</b>We draw on trusted sources such as the CDC and NIH.</li>
-        <li><b>Safe, gentle tips</b>Natural ideas that are simple and low-risk to try.</li>
+        <li><b>Calm, gentle habits</b>Practical routines with clear caveats and zero hype.</li>
         <li><b>Doctor first</b>Our guides support, and never replace, medical care.</li>
       </ul>
     </div>
@@ -217,7 +220,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     <div class="wrap">
       <div class="head">
         <h2>Latest Articles</h2>
-        <p>Choose a topic or use the search bar above.</p>
+        <p>Filter by topic or search above. Every guide links to related reads so you can keep exploring.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
       <div class="grid" id="articles" aria-live="polite"></div>
@@ -229,7 +232,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     <div class="wrap">
       <div class="head">
         <h2>Recommended Products</h2>
-        <p>Our short list of supportive options, with the main pros at a glance.</p>
+        <p>Our short list of supportive options, with the main pros and caveats at a glance.</p>
       </div>
       <div class="grid">
         <article class="card top" id="sup1">
@@ -262,7 +265,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
           <ul class="pros">
             <li>Simple 21-day smoothie &amp; whole-food guide</li>
             <li>Instant digital access—easy to follow at home</li>
-            <li>Temporary pick while awaiting printed-book approval</li>
+            <li>Audit fruit sugar/fructose portions if flare-prone</li>
           </ul>
           <a class="btn primary" href="https://official.smoothiediet.com/#aff=lehang1980" target="_blank" rel="sponsored noopener">View Program Details</a>
         </article>
@@ -279,9 +282,9 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
       </div>
       <div class="qa">
         <details><summary>What are the symptoms of gout?</summary><p>Sudden, intense pain with swelling, redness and warmth in a joint, most often the big toe. A flare can last a week or two.</p></details>
-        <details><summary>What causes gout flares?</summary><p>Uric acid builds up and forms sharp crystals in a joint. Family history, alcohol, some medicines and kidney problems can raise the risk.</p></details>
-        <details><summary>Which foods may trigger gout?</summary><p>Red and organ meats, some shellfish, alcohol (especially beer) and sugary drinks are common triggers.</p></details>
-        <details><summary>Which home habits may help?</summary><p>Drinking plenty of water, resting and cooling the joint, and eating more vegetables and tart cherries are popular supportive habits.</p></details>
+        <details><summary>What causes gout flares?</summary><p>Uric acid builds up and forms sharp crystals in a joint. Family history, alcohol, some medicines, fructose intake and kidney problems can raise the risk.</p></details>
+        <details><summary>Which foods may trigger gout?</summary><p>Red and organ meats, some shellfish, alcohol (especially beer), concentrated broths and sugary/fructose-heavy drinks are common triggers.</p></details>
+        <details><summary>Which home habits may help?</summary><p>Drinking plenty of water, gentle morning mobility, cooling acute flares and eating more low-sugar whole foods are supportive habits.</p></details>
       </div>
       <div class="callout"><p><strong>When to get medical help.</strong> Sudden, severe joint pain, especially with fever or a hot, red joint, should be checked by a doctor promptly.</p></div>
     </div>
@@ -289,10 +292,10 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 
   <section class="about" id="about" style="background:var(--cream)">
     <div class="wrap">
-      <h2>About This Site</h2>
+      <h2>About StillWell</h2>
       <div>
-        <p>Living with gout or arthritis can make everyday moments feel hard. We share natural, home-based ideas that are simple to try, from smarter food choices to soothing daily routines.</p>
-        <p>Everything here is written to inform and encourage, never to replace the care of your own doctor.</p>
+        <p>Living with gout or arthritis can make everyday moments feel heavy. StillWell shares calm, evidence-informed guides—from hidden food triggers to morning circulation and joint protection.</p>
+        <p>Everything here is written to inform and support you, never to replace the care of your own doctor.</p>
       </div>
     </div>
   </section>
@@ -301,30 +304,30 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <span class="logo">Home Remedies for Gout &amp; Arthritis</span>
+      <span class="logo">StillWell<span>Calm habits &amp; relief</span></span>
       <a class="btn primary" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Visit Our Facebook Page</a>
     </div>
     <div class="disc">
       <h3>Medical Disclaimer</h3>
-      <p>The information on this website is provided for educational and informational purposes only and is not medical advice. It is not a substitute for professional diagnosis, treatment, or the advice of your physician or other qualified health provider. Reading this site does not create a doctor-patient relationship.</p>
-      <p>Never disregard professional medical advice or delay seeking it because of something you read here. If you think you may have a medical emergency, call 911 or your local emergency number right away. Consult your doctor before changing your diet, starting supplements, or using any natural remedy, especially if you are pregnant, nursing, taking medication, or have a medical condition.</p>
+      <p>The information on StillWell is provided for educational and informational purposes only and is not medical advice. It is not a substitute for professional diagnosis, treatment, or the advice of your physician or other qualified health provider. Reading this site does not create a doctor-patient relationship.</p>
+      <p>Never disregard professional medical advice or delay seeking it because of something you read here. If you think you may have a medical emergency, call 911 or your local emergency number right away. Consult your doctor before changing your diet, starting supplements, or using any natural remedy.</p>
       <p>These statements have not been evaluated by the U.S. Food and Drug Administration. Products mentioned are not intended to diagnose, treat, cure, or prevent any disease.</p>
       <p><strong>Affiliate disclosure:</strong> Some links on this site are affiliate links, and we may earn a commission from qualifying purchases at no extra cost to you.</p>
       <p>Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC: Gout</a> and <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS: Gout</a>.</p>
     </div>
-    <p class="copy">&copy; <span id="year">2026</span> Home Remedies for Gout &amp; Arthritis. All rights reserved.</p>
+    <p class="copy">&copy; <span id="year">2026</span> StillWell. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
 (function () {
- var data = [
-    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "post/12-low-purine-foods.html" , "images/1.jpg"],
+  var data = [
+    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "post/12-low-purine-foods.html", "images/1.jpg"],
     ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html", "images/7-natural-ways/1.png"],
-    ["Pain Relief", 4, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Warm baths, light stretching and easy routines that may keep stiff joints moving more freely.", "post/gentle-daily-habits-for-arthritis-joint-pain.html", "images/arthritis-daily-habits/1.png"],
-   ["Natural Remedies", 5, "Morning Circulation & Whole-Food Habits When Joints Feel Stiff", "How I pair hydration, smart food swaps, and circulation support—plus where e-books and nitric oxide fit without hype.", "post/morning-circulation-whole-food-habits.html", "images/morning-circulation/1.png"],
-   ["Diet & Nutrition", 7, "Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares", "Even after cutting steak and beer, hidden fructose, concentrated broths, and everyday sauces can push uric acid up—here is how to spot them.", "post/hidden-gout-triggers-drinks-sauces.html", "images/hidden-gout-triggers/1.png"],
-    ["Pain Relief", 4, "Warm or Cold? Which Works Better for Sore Joints", "Learn when heat soothes stiffness and when a cold pack may calm swelling and sharp pain."]
+    ["Pain Relief", 7, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Moist warmth, synovial fluid movement, pacing rules, and joint-friendly leverage that keep stiff joints moving.", "post/gentle-daily-habits-for-arthritis-joint-pain.html", "images/arthritis-daily-habits/1.png"],
+    ["Natural Remedies", 8, "Morning Circulation & Whole-Food Habits When Joints Feel Stiff", "Why blood flow, overnight dehydration, and the smoothie fructose trap matter—plus how to pair calm habits with smart tools.", "post/morning-circulation-whole-food-habits.html", "images/morning-circulation/1.png"],
+    ["Diet & Nutrition", 7, "Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares", "Even after cutting steak and beer, hidden fructose, concentrated broths, and everyday sauces can push uric acid up—here is how to spot them.", "post/hidden-gout-triggers-drinks-sauces.html", "images/hidden-gout-triggers/1.png"],
+    ["Pain Relief", 4, "Warm or Cold? Which Works Better for Sore Joints", "Learn when heat soothes stiffness and when a cold pack may calm swelling and sharp pain.", "#guide"]
   ];
 
   var PHOTOS = {
@@ -344,7 +347,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   };
   var S = {
     cherry: '<path d="M165 40C150 70 130 100 118 128M165 40C175 75 190 100 198 125" stroke="#3f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M165 40q38-26 66-6q-30 26-66 6z" fill="#3f8f5b"/><circle cx="118" cy="146" r="30" fill="#b3202f"/><circle cx="200" cy="144" r="30" fill="#c2283a"/><circle cx="108" cy="136" r="7" fill="#fff" opacity=".45"/><circle cx="190" cy="134" r="7" fill="#fff" opacity=".45"/>',
-    veg: '<path d="M52 168L118 98L138 118Z" fill="#f08a24"/><path d="M118 98q-8-26 6-34M118 98q4-28 26-30" stroke="#3f8f5b" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="156" y="112" width="18" height="46" rx="6" fill="#8fc58f"/><circle cx="165" cy="92" r="22" fill="#3f8f5b"/><circle cx="142" cy="106" r="17" fill="#4aa06a"/><circle cx="188" cy="106" r="17" fill="#4aa06a"/><circle cx="238" cy="130" r="32" fill="#d94b3d"/><path d="M226 100q12 10 24 0q-6 14-12 14q-6 0-12-14z" fill="#3f8f5b"/>',
+    veg: '<path d="M52 168L118 98L138 118Z" fill="#f08a24"/><path d="M118 98q-8-26 6-34M118 98q4-28 26-30" stroke="#3f7d4f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="156" y="112" width="18" height="46" rx="6" fill="#8fc58f"/><circle cx="165" cy="92" r="22" fill="#3f8f5b"/><circle cx="142" cy="106" r="17" fill="#4aa06a"/><circle cx="188" cy="106" r="17" fill="#4aa06a"/><circle cx="238" cy="130" r="32" fill="#d94b3d"/><path d="M226 100q12 10 24 0q-6 14-12 14q-6 0-12-14z" fill="#3f8f5b"/>',
     water: '<path d="M108 52h104l-10 112q-1 10-11 10h-62q-10 0-11-10z" fill="#fff" fill-opacity=".7" stroke="#8cc7bc" stroke-width="4"/><path d="M112 82h96l-6 80q-1 8-10 8h-64q-9 0-10-8z" fill="#bfe6df" fill-opacity=".8"/><circle cx="206" cy="58" r="28" fill="#f6d44d" stroke="#e7b81c" stroke-width="4"/><path d="M206 30v56M178 58h56M186 38l40 40M226 38l-40 40" stroke="#fff3a8" stroke-width="3"/><ellipse cx="138" cy="66" rx="16" ry="8" fill="#4aa06a" transform="rotate(-25 138 66)"/><ellipse cx="156" cy="58" rx="14" ry="7" fill="#3f8f5b" transform="rotate(20 156 58)"/>',
     leaf: '<path d="M70 160C60 90 110 40 190 36c4 80-40 128-120 124z" fill="#4aa06a"/><path d="M70 160C100 110 140 78 180 50" stroke="#e9f5ea" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M190 170c-6-50 20-90 70-104c10 52-14 92-70 104z" fill="#7cc496"/>',
     hero: '<path d="M62 118h196q-8 62-98 62t-98-62z" fill="#c58b52"/><rect x="56" y="110" width="208" height="14" rx="7" fill="#d9a066"/><circle cx="112" cy="98" r="24" fill="#e8553d"/><circle cx="160" cy="84" r="28" fill="#f6c445"/><circle cx="210" cy="100" r="22" fill="#6bb36f"/><circle cx="136" cy="102" r="18" fill="#b3202f"/><path d="M160 56q22-24 46-14q-16 22-46 14z" fill="#3f8f5b"/><path d="M96 74q-18-18-4-34q16 16 4 34z" fill="#4aa06a"/>',
@@ -375,6 +378,8 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   var topic = "All", query = "";
   var list = document.getElementById("articles"), empty = document.getElementById("empty");
   var filters = document.getElementById("filters"), q = document.getElementById("q");
+  var hashMap = { "#diet": "Diet & Nutrition", "#remedies": "Natural Remedies", "#pain": "Pain Relief" };
+  var topicIdMap = { "Diet & Nutrition": "diet", "Natural Remedies": "remedies", "Pain Relief": "pain" };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function render() {
@@ -395,13 +400,30 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   }
   function drawFilters() {
     filters.innerHTML = topics.map(function (t) {
-      return '<button type="button" aria-pressed="' + (t === topic) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+      var idAttr = topicIdMap[t] ? ' id="' + topicIdMap[t] + '"' : '';
+      return '<button type="button"' + idAttr + ' aria-pressed="' + (t === topic) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
     }).join("");
+  }
+  function applyHash() {
+    var mapped = hashMap[location.hash.toLowerCase()];
+    if (mapped) {
+      topic = mapped;
+      drawFilters();
+      render();
+      document.getElementById("remedies").scrollIntoView();
+    }
   }
   filters.addEventListener("click", function (e) {
     var t = e.target.getAttribute("data-t");
     if (t) { topic = t; drawFilters(); render(); }
   });
+  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var mapped = hashMap[a.getAttribute("href").toLowerCase()];
+      if (mapped) { topic = mapped; drawFilters(); render(); }
+    });
+  });
+  window.addEventListener("hashchange", applyHash);
   q.addEventListener("input", function () { query = q.value.trim().toLowerCase(); render(); });
   document.getElementById("sform").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -412,7 +434,9 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   document.getElementById("reset").addEventListener("click", function (e) {
     e.preventDefault(); q.value = ""; query = ""; topic = "All"; drawFilters(); render();
   });
-  drawFilters(); render();
+  drawFilters();
+  render();
+  applyHash();
 
   var btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
   btn.addEventListener("click", function () {
