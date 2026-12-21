@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares</title>
+  <meta name="description" content="Even after cutting red meat and beer, hidden fructose, concentrated broths, and everyday sauces can push uric acid up. Learn how to spot them and swap smarter.">
+  <style>
+    :root{
+      --bg:#f6f7f5;
+      --paper:#ffffff;
+      --ink:#1b2420;
+      --muted:#5a6962;
+      --line:#dfe6e2;
+      --accent:#1f6f54;
+      --accent-soft:#eaf4f0;
+      --warn:#8a5a14;
+      --warn-soft:#fbf3e4;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.7;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:14px;font-size:14px;color:var(--muted);
+    }
+    .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+    .art{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px 26px 32px;
+      box-shadow:0 8px 24px rgba(18,32,26,.04);
+    }
+    .kicker{
+      display:inline-block;
+      font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+      color:var(--accent);background:var(--accent-soft);
+      padding:5px 10px;border-radius:999px;margin-bottom:10px;
+    }
+    h1{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-.02em}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .lead{font-size:17px;color:#2c3a33;margin:0 0 18px}
+
+    .keybox{
+      background:var(--accent-soft);
+      border:1px solid #cce3d9;
+      border-radius:12px;
+      padding:14px 16px;
+      margin:18px 0 22px;
+    }
+    .keybox strong{display:block;margin-bottom:6px;color:#144d39}
+    .keybox ul{margin:0;padding-left:18px}
+    .keybox li{margin:4px 0}
+
+    h2{margin:28px 0 10px;font-size:22px;line-height:1.3;border-bottom:1px solid var(--line);padding-bottom:6px}
+    h3{margin:22px 0 8px;font-size:18px;line-height:1.35;color:#17382c}
+    p{margin:0 0 14px}
+
+    .foodimg{
+      margin:20px auto;
+      width:100%;
+      max-width:480px;
+      aspect-ratio:16 / 10;
+      border-radius:10px;
+      overflow:hidden;
+      background:transparent;
+      box-shadow:0 2px 8px rgba(0,0,0,.05);
+      clear:both;
+    }
+    .foodimg img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:10px;
+    }
+    @media (min-width:680px){
+      .art .foodimg:nth-of-type(odd){
+        float:right;
+        width:320px;
+        margin:4px 0 16px 24px;
+        clear:right;
+      }
+      .art .foodimg:nth-of-type(even){
+        float:left;
+        width:320px;
+        margin:4px 24px 16px 0;
+        clear:left;
+      }
+      .art h2,.art h3,.pbox,.tablewrap,.keybox,.callout,.faq,.foot{
+        clear:both;
+      }
+    }
+    @media (max-width:679px){
+      .foodimg{
+        float:none !important;
+        width:100%;
+        max-width:100%;
+        margin:16px 0;
+      }
+    }
+
+    .callout{
+      background:var(--warn-soft);
+      border:1px solid #ecd6ad;
+      border-radius:12px;
+      padding:14px 16px;
+      margin:18px 0;
+      color:#4b330c;
+    }
+    .callout strong{display:block;margin-bottom:4px;color:var(--warn)}
+
+    .pbox{
+      background:#f8fbf9;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:16px 18px;
+      margin:16px 0 22px;
+    }
+    .pbox-item{padding:12px 0;border-bottom:1px solid var(--line)}
+    .pbox-item:first-child{padding-top:0}
+    .pbox-item:last-child{padding-bottom:0;border-bottom:none}
+    .pbox-item strong{display:block;margin-bottom:4px;color:#144d39}
+    .pbox-item p{margin:0 0 4px;font-size:15px}
+    .pbox-item .caveat{color:var(--muted);font-size:13.5px}
+
+    .tablewrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+    th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#f2f6f4;font-weight:700}
+    tr:last-child td{border-bottom:none}
+
+    .faq details{
+      border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fcfdfb;
+    }
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{margin:8px 0 0;color:#33413a}
+
+    .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+    @media (max-width:600px){
+      .art{padding:18px 15px 24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="crumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <span>Diet &amp; Nutrition</span>
+      </div>
+      <div>7 min read</div>
+    </div>
+
+    <article class="art">
+      <span class="kicker">Diet &amp; Nutrition</span>
+      <h1>Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares</h1>
+      <div class="meta">Label-reading traps, fructose metabolism, and 1-to-1 kitchen swaps for uric acid stability</div>
+
+      <p class="lead">
+        Few things feel more discouraging than doing “everything right” on paper—cutting steaks, skipping beer, eating salads—and still waking up at 3 a.m. with a throbbing big toe. In practice, repeat flares often trace back to quiet metabolic triggers hiding inside bottles, cartons, and jars labeled as wholesome.
+      </p>
+
+      <div class="keybox">
+        <strong>Key Takeaways</strong>
+        <ul>
+          <li><strong>Two paths to uric acid:</strong> Direct dietary purines are only half the story; rapid hepatic fructose metabolism generates uric acid during breakdown.</li>
+          <li><strong>Sneaky culprits:</strong> 100% fruit juices, agave/honey-heavy blends, reduced bone-broth concentrates, and savory glazes can catch readers off guard.</li>
+          <li><strong>Label rule:</strong> Scan for added sugars, concentrated fruit syrups, and sodium-heavy reductions before buying “better-for-you” staples.</li>
+        </ul>
+      </div>
+
+      <h2>1. Why Purine Charts Alone Miss “Mystery” Flares</h2>
+      <figure class="foodimg">
+        <img src="../images/hidden-gout-triggers/1.png" alt="Checking nutrition labels beside fruit juice cartons and bottled sauces on a kitchen counter" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        Classic gout handouts teach you to flag organ meats, anchovies, and alcohol. Those warnings remain sound, yet they leave a blind spot around <strong>fructose-driven uric acid production</strong>. When your liver processes large amounts of fructose quickly—especially in liquid form without fiber—ATP depletion triggers purine breakdown and nudges serum urate upward.
+      </p>
+      <p>
+        Add mild dehydration or a heavy savory dinner to that equation, and your kidneys have to work harder to clear the load overnight.
+      </p>
+
+      <h2>2. Four Everyday Pantry Traps That Surprise Readers</h2>
+      <figure class="foodimg">
+        <img src="../images/hidden-gout-triggers/2.png" alt="Glass of fruit juice next to a bowl of fresh whole berries and water" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        <strong>Liquid fruit &amp; “detox” juices:</strong> A glass of apple, grape, or tropical juice strips away fiber and concentrates sugars fast. Even “natural” wellness shots can backfire if fruit nectar is the primary base.
+      </p>
+      <p>
+        <strong>Glazes, teriyaki, and BBQ sauces:</strong> Savory condiments frequently hide high-fructose corn syrup, honey, or concentrated fruit purees right alongside high sodium.
+      </p>
+
+      <figure class="foodimg">
+        <img src="../images/hidden-gout-triggers/3.png" alt="Simmering vegetable broth with herbs as an alternative to heavy meat reductions" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        <strong>Over-reduced broths &amp; bouillon cubes:</strong> Simmering bones for hours can concentrate extractives and salt. If you are flare-prone, dilute stocks or lean on vegetable-and-herb bases for everyday soups.
+      </p>
+
+      <figure class="foodimg">
+        <img src="../images/hidden-gout-triggers/4.png" alt="Olive oil, lemon halves, and fresh herbs arranged for simple dressing swaps" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        <strong>Sweetened yogurts &amp; bottled smoothies:</strong> Flavored dairy cups and store-bought green blends often mask added syrups behind health halos.
+      </p>
+
+      <h2>3. Practical 1-to-1 Swaps for Your Next Grocery Run</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hidden Trigger</th>
+              <th>Smarter Swap</th>
+              <th>Why It’s Easier to Tolerate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bottled fruit juice</strong></td>
+              <td>Sparkling water + lemon or small berry portion</td>
+              <td>Avoids a concentrated liquid fructose hit</td>
+            </tr>
+            <tr>
+              <td><strong>Sweetened BBQ / glaze</strong></td>
+              <td>Olive oil, citrus, garlic, vinegar, herbs</td>
+              <td>Cuts hidden sugars while keeping flavor punch</td>
+            </tr>
+            <tr>
+              <td><strong>Heavy meat reductions</strong></td>
+              <td>Lighter broths or vegetable-forward stocks</td>
+              <td>Reduces concentrated extractives and excess salt</td>
+            </tr>
+            <tr>
+              <td><strong>Sugary store smoothies</strong></td>
+              <td>Greens + unsweetened base + measured berries</td>
+              <td>Preserves fiber and keeps glycemic load steadier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. How Our Featured Options Fit Into Label-Smart Routines</h2>
+      <p>
+        No single guide or supplement cancels out a high-purine binge or replaces prescribed urate therapy. Used selectively, however, the tools featured on our homepage can reduce friction when you are rebuilding kitchen habits:
+      </p>
+
+      <div class="pbox">
+        <div class="pbox-item">
+          <strong>1. Reference Library: <a href="../index.html#sup2">The Encyclopedia of Power Foods</a></strong>
+          <p>Useful as a quick desk or phone reference when you want whole-food combinations without relying on ultra-processed sauces.</p>
+          <p class="caveat">Still cross-check serving sizes and individual sensitivities—especially if you track oxalate or purine limits.</p>
+        </div>
+        <div class="pbox-item">
+          <strong>2. Structured Blending: <a href="../index.html#sup3">The Official Smoothie Diet™ 21-Day Program</a></strong>
+          <p>Can simplify mornings for readers who struggle with meal planning, provided you audit recipes for high-fructose fruits and keep portions modest.</p>
+          <p class="caveat">Monitor blood sugar responses if you have insulin resistance or diabetes.</p>
+        </div>
+        <div class="pbox-item">
+          <strong>3. Circulation Support: <a href="../index.html#sup1">CircO2 Nitric Oxide Booster</a></strong>
+          <p>Designed around nitric oxide and blood-flow support rather than uric acid clearance—worth discussing with your clinician if vascular comfort is a separate goal.</p>
+          <p class="caveat">Check for interactions if you take blood-pressure medications, nitrates, or anticoagulants.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>When to Get Prompt Medical Care</strong>
+        Dietary swaps support prevention between flares—they do not treat joint infection. Seek urgent evaluation for severe joint pain with fever, spreading redness, or inability to bear weight.
+      </div>
+
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is whole fruit just as risky for gout as fruit juice?</summary>
+          <p>Usually not in equal amounts. Whole fruit includes fiber that slows absorption, whereas juices and syrups deliver concentrated fructose rapidly.</p>
+        </details>
+        <details>
+          <summary>What should I read first on a nutrition label?</summary>
+          <p>Check the serving size, total/added sugars, and the first three ingredients—syrups, concentrates, and heavy sodium bases are the easiest red flags to spot.</p>
+        </details>
+      </div>
+
+      <div class="foot">
+        Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC – Gout</a> &middot; <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS (NIH) – Gout</a>.<br>
+        Educational reference only; not a substitute for personalized medical advice. Links to our recommended section may earn an affiliate commission at no extra cost to you.
+      </div>
+    </article>
+  </div>
+</body>
+</html>
