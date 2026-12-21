@@ -209,20 +209,20 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     <div class="wrap">
       <div class="head">
         <h2>Recommended Products</h2>
-        <p>Our short list of supportive products, with the main pros at a glance.</p>
+        <p>Our short list of supportive options, with the main pros at a glance.</p>
       </div>
       <div class="grid">
-        <article class="card top">
+        <article class="card top" id="sup1">
           <span class="badge">Top Pick</span>
           <figure class="img" data-slot="supplement"></figure>
-          <h3>Tart Cherry Extract</h3>
-          <p class="best">Best for: everyday joint comfort support</p>
+          <h3>CircO2 Nitric Oxide Booster</h3>
+          <p class="best">Best for: circulation &amp; oxygen delivery support (30 quick-dissolve tabs)</p>
           <ul class="pros">
-            <li>Concentrated natural antioxidants</li>
-            <li>Easy daily capsule, no sugary juice</li>
-            <li>Often used to support healthy uric acid levels</li>
+            <li>Supports natural nitric oxide production &amp; blood flow</li>
+            <li>Quick-dissolve lozenge format with no large pills</li>
+            <li>Featured in the <em>Superhuman at 70</em> presentation</li>
           </ul>
-          <a class="btn primary" href="#" rel="sponsored noopener">Check Price on Amazon</a>
+          <a class="btn primary" href="https://www.advancedbionutritionals.com/DS24/Nitric-Oxide-Supplements/Superhuman-At-70/HD.htm#aff=lehang1980" target="_blank" rel="sponsored noopener">Watch Presentation &amp; Details</a>
         </article>
         <article class="card">
           <figure class="img" data-slot="test"></figure>
@@ -247,7 +247,7 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
           <a class="btn primary" href="#" rel="sponsored noopener">Check Price on Amazon</a>
         </article>
       </div>
-      <p class="note">How we choose: we look for simple ingredients, clear labels and good customer feedback. Talk to your doctor before trying any supplement. As an affiliate, we may earn a commission from qualifying purchases at no extra cost to you.</p>
+      <p class="note">How we choose: we look for simple ingredients, clear labels and good customer feedback. Talk to your doctor before trying any supplement. As an affiliate (including Digistore24 and Amazon), we may earn a commission from qualifying purchases at no extra cost to you.</p>
     </div>
   </section>
 
@@ -313,9 +313,9 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     cherry: "",
     water: "",
     leaf: "",
-    supplement: "images/sup1-cherry.png",
-    test: "images/sup2-test.png",
-    cream: "images/sup3-cream.png"
+    supplement: "images/supplements/circo2.jpg",
+    test: "images/supplements/sup2-test.png",
+    cream: "images/supplements/sup3-cream.png"
   };
   var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
   var BG = {
@@ -337,7 +337,8 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
     return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/>' + S[k] + '</svg>');
   }
   function pic(k) {
-    return '<img src="' + (PHOTOS[k] || art(k)) + '" alt="" loading="lazy" decoding="async" data-k="' + k + '">';
+    var alt = k === "supplement" ? "CircO2 Nitric Oxide Booster – 30 Quick-Dissolve Tabs" : "";
+    return '<img src="' + (PHOTOS[k] || art(k)) + '" alt="' + alt + '" loading="lazy" decoding="async" data-k="' + k + '">';
   }
   document.addEventListener("error", function (e) {
     var t = e.target;
