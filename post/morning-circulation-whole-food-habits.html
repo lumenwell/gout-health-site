@@ -1,143 +1,295 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Morning Circulation & Whole-Food Habits When Joints Feel Stiff</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<style>
-  :root { --bg:#ffffff; --soft:#eef6f0; --cream:#fff6d6; --green:#1e5a3c; --green-d:#154530; --ink:#1f2a24; --muted:#41504a; --line:#d3e0d7; }
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3",system-ui,sans-serif; font-size:1.15rem; line-height:1.82; }
-  .wrap { max-width:780px; margin:0 auto; padding:40px 24px 72px; }
-  .back { display:inline-block; margin-bottom:20px; color:var(--green); font-weight:700; text-decoration:none; }
-  .meta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; color:var(--muted); margin-bottom:14px; font-size:1rem; }
-  .tag { background:var(--soft); color:var(--green-d); font-weight:700; padding:3px 14px; border-radius:99px; }
-  h1, h2, h3 { font-family:Fraunces,Georgia,serif; color:var(--green); line-height:1.28; }
-  h1 { font-size:clamp(2rem,4vw,2.75rem); margin:0 0 16px; }
-  h2 { font-size:1.6rem; margin:42px 0 14px; }
-  h3 { font-size:1.25rem; margin:24px 0 8px; }
-  p { margin:0 0 18px; }
-  .byline { font-size:0.98rem; color:var(--muted); border-left:3px solid var(--line); padding-left:14px; margin:0 0 24px; }
-  .hero-img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; margin:20px 0 28px; display:block; background:var(--soft); }
-  .mid-img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; margin:26px 0; display:block; background:var(--soft); }
-  .box { background:var(--cream); border-left:5px solid #e6bb3a; padding:20px 24px; border-radius:0 12px 12px 0; margin:28px 0; }
-  .checklist { width:100%; border-collapse:collapse; margin:22px 0 28px; font-size:1.02rem; }
-  .checklist th, .checklist td { border:1px solid var(--line); padding:12px 14px; text-align:left; vertical-align:top; }
-  .checklist th { background:var(--soft); color:var(--green-d); font-weight:700; }
-  .picks { background:var(--soft); border:2px solid var(--line); border-radius:16px; padding:24px 26px; margin:30px 0; }
-  .picks-item { padding:14px 0; border-bottom:1px solid var(--line); }
-  .picks-item:last-child { border-bottom:0; padding-bottom:0; }
-  .picks-item h3 { margin:0 0 6px; font-size:1.2rem; }
-  .picks-item p { margin:0 0 6px; font-size:1.05rem; }
-  .caveat { color:var(--muted); font-size:0.98rem; }
-  .disc { margin-top:44px; padding-top:20px; border-top:2px solid var(--line); color:var(--muted); font-size:0.96rem; line-height:1.65; }
-  .refs { font-size:0.96rem; color:var(--muted); padding-left:20px; }
-  .refs li { margin-bottom:6px; }
-  a { color:var(--green-d); font-weight:600; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Morning Circulation &amp; Whole-Food Habits When Joints Feel Stiff</title>
+  <meta name="description" content="Evidence-informed morning routines for gout and stiff joints: overnight hydration, peripheral blood flow, the smoothie fructose trap, and where supportive tools fit.">
+  <style>
+    :root{
+      --bg:#f6f7f5;
+      --paper:#ffffff;
+      --ink:#1b2420;
+      --muted:#5a6962;
+      --line:#dfe6e2;
+      --accent:#1f6f54;
+      --accent-soft:#eaf4f0;
+      --warn:#8a5a14;
+      --warn-soft:#fbf3e4;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.68;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:14px;font-size:14px;color:var(--muted);
+    }
+    .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+    .art{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px 26px 32px;
+      box-shadow:0 8px 24px rgba(18,32,26,.04);
+    }
+    .kicker{
+      display:inline-block;
+      font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+      color:var(--accent);background:var(--accent-soft);
+      padding:5px 10px;border-radius:999px;margin-bottom:10px;
+    }
+    h1{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.18;letter-spacing:-.02em}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .lead{font-size:17px;color:#2c3a33;margin:0 0 18px}
+
+    .keybox{
+      background:var(--accent-soft);
+      border:1px solid #cce3d9;
+      border-radius:12px;
+      padding:14px 16px;
+      margin:18px 0 22px;
+    }
+    .keybox strong{display:block;margin-bottom:6px;color:#144d39}
+    .keybox ul{margin:0;padding-left:18px}
+    .keybox li{margin:4px 0}
+
+    h2{margin:28px 0 10px;font-size:22px;line-height:1.3;border-bottom:1px solid var(--line);padding-bottom:6px}
+    h3{margin:22px 0 8px;font-size:18px;line-height:1.35;color:#17382c}
+    p{margin:0 0 14px}
+
+    .foodimg{
+      margin:20px auto;
+      width:100%;
+      max-width:480px;
+      aspect-ratio:16 / 10;
+      border-radius:10px;
+      overflow:hidden;
+      background:transparent;
+      box-shadow:0 2px 8px rgba(0,0,0,.05);
+      clear:both;
+    }
+    .foodimg img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:10px;
+    }
+    @media (min-width:680px){
+      .art .foodimg:nth-of-type(odd){
+        float:right;
+        width:320px;
+        margin:4px 0 16px 24px;
+        clear:right;
+      }
+      .art .foodimg:nth-of-type(even){
+        float:left;
+        width:320px;
+        margin:4px 24px 16px 0;
+        clear:left;
+      }
+      .art h2,.art h3,.pbox,.tablewrap,.keybox,.callout,.faq,.foot{
+        clear:both;
+      }
+    }
+    @media (max-width:679px){
+      .foodimg{
+        float:none !important;
+        width:100%;
+        max-width:100%;
+        margin:16px 0;
+      }
+    }
+
+    .callout{
+      background:var(--warn-soft);
+      border:1px solid #ecd6ad;
+      border-radius:12px;
+      padding:14px 16px;
+      margin:18px 0;
+      color:#4b330c;
+    }
+    .callout strong{display:block;margin-bottom:4px;color:var(--warn)}
+
+    .pbox{
+      background:#f8fbf9;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:16px 18px;
+      margin:16px 0 22px;
+    }
+    .pbox-item{padding:12px 0;border-bottom:1px solid var(--line)}
+    .pbox-item:first-child{padding-top:0}
+    .pbox-item:last-child{padding-bottom:0;border-bottom:none}
+    .pbox-item strong{display:block;margin-bottom:4px;color:#144d39}
+    .pbox-item p{margin:0 0 4px;font-size:15px}
+    .pbox-item .caveat{color:var(--muted);font-size:13.5px}
+
+    .tablewrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+    th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#f2f6f4;font-weight:700}
+    tr:last-child td{border-bottom:none}
+
+    .faq details{
+      border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#fcfdfb;
+    }
+    .faq summary{cursor:pointer;font-weight:700}
+    .faq p{margin:8px 0 0;color:#33413a}
+
+    .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+    @media (max-width:600px){
+      .art{padding:18px 15px 24px}
+    }
+  </style>
 </head>
 <body>
-  <article class="wrap">
-    <a class="back" href="../index.html#remedies">&larr; Back to all articles</a>
-    <div class="meta">
-      <span class="tag">Natural Remedies</span>
-      <span>8 min read</span>
-      <span>Updated December 2026</span>
-    </div>
-    <h1>Morning Circulation &amp; Whole-Food Habits When Joints Feel Stiff</h1>
-    <p class="byline">Evidence-informed perspective on gout, peripheral blood flow, and daily kitchen habits—written for readers balancing natural routines with real medical care.</p>
-
-    <p>Ask ten people living with gout or osteoarthritis what time of day frustrates them most, and almost all of them will point to the first twenty minutes after waking. The ankles feel thick, the big toe remembers every step you took yesterday, and even walking to the kitchen can feel like negotiating with a rusted hinge.</p>
-    <p>For years, the standard advice handed to readers was painfully narrow: <em>avoid red meat, skip beer, drink more water.</em> Those basics still matter, but after spending years reading clinical literature and testing sustainable morning habits alongside real-world schedules, I have found that focusing solely on purine tables misses half the picture. What happens to your circulation, overnight hydration, and blood-sugar curve in the morning quietly decides how calm—or reactive—your joints feel by noon.</p>
-
-    <img class="hero-img" src="../images/morning-circulation/1.png" alt="Clear glass of fresh water, leafy greens, and sliced cucumber on a sunlit kitchen counter" loading="lazy" decoding="async">
-
-    <h2>1. Why Morning Circulation Belongs in the Gout Conversation</h2>
-    <p>It is worth being scientifically precise here so we never oversell a habit. Improving blood flow does not magically dissolve monosodium urate crystals that have already settled inside a joint capsule. What healthy circulation <em>does</em> influence is the microenvironment around those joints.</p>
-    <p>Overnight, two quiet physiological shifts happen at the same time:</p>
-    <p><strong>First, your core and extremities cool down.</strong> Cooler peripheral temperatures—especially in the feet and big toe—reduce the solubility of uric acid in synovial fluid. That is one of the classic reasons gout flares often announce themselves in the early hours before dawn.</p>
-    <p><strong>Second, you wake up mildly dehydrated.</strong> Seven to eight hours without water concentrates serum urate slightly while slowing renal clearance. Paired with overnight immobility, synovial fluid sits thicker and stiffer than it does in the afternoon. When you immediately jump from bed into cold tile floors or rush into coffee before rehydrating, you stack friction on top of stiffness.</p>
-
-    <h2>2. The First 30 Minutes: A Calm Sequence That Actually Works</h2>
-    <p>The mistake I see most often—and made myself early on—is turning mornings into an aggressive wellness boot camp. High-impact workouts on a stiff joint or chugging ice-cold juice on an empty stomach usually backfire. Instead, think in terms of three gentle signals: <em>hydrate, mobilize, then nourish.</em></p>
-
-    <img class="mid-img" src="../images/morning-circulation/3.png" alt="Woman sitting on the edge of a bed gently rotating her ankle in the morning" loading="lazy" decoding="async">
-
-    <table class="checklist">
-      <thead>
-        <tr>
-          <th>Window</th>
-          <th>Simple Action</th>
-          <th>Why It Helps</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Minutes 0–5</strong></td>
-          <td>Drink 10–12 oz of room-temperature or warm water before coffee.</td>
-          <td>Restores plasma volume and gently wakes up kidney filtration without jolting the gut.</td>
-        </tr>
-        <tr>
-          <td><strong>Minutes 5–12</strong></td>
-          <td>Sit on the edge of the bed and perform 10 slow ankle circles each way, plus gentle toe flexes.</td>
-          <td>Acts like a quiet pump for calf veins and circulates synovial fluid before the joint takes full body weight.</td>
-        </tr>
-        <tr>
-          <td><strong>Minutes 12–30</strong></td>
-          <td>Prep a low-sugar, whole-food breakfast built around fiber, greens, and clean protein.</td>
-          <td>Avoids the morning insulin spike—important because excess insulin slows uric acid excretion by the kidneys.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="box">
-      <strong>A subtle detail worth noticing:</strong> Watch how your feet feel at 10 a.m. on days you do gentle ankle mobility before standing versus days you rush out the door. Most people do not notice a dramatic overnight miracle—they notice that the "background noise" of stiffness quiets down much faster.
-    </div>
-
-    <h2>3. Whole Foods, Nitric Oxide, and the Smoothie Fructose Trap</h2>
-    <p>In the kitchen, leafy greens like spinach, arugula, and kale do double duty for joint-minded readers. Besides delivering potassium, magnesium, and vitamin C (which observational research links to slightly lower serum uric acid), nitrate-rich vegetables provide raw precursors your body uses to generate <strong>nitric oxide (NO)</strong>—a signaling molecule that helps blood vessels relax and widen.</p>
-
-    <img class="mid-img" src="../images/morning-circulation/2.png" alt="Hands preparing kale, celery, cucumber, and ginger beside a blender on a wooden counter" loading="lazy" decoding="async">
-
-    <p>That is where smoothies enter the picture—and where honest nuance is essential. Blending vegetables with a small handful of low-sugar berries is an effortless way to hit your fiber and micronutrient targets when mornings feel rushed. <strong>However, not every smoothie recipe is gout-friendly.</strong> Many popular blends pack mango, pineapple, banana, and fruit juice together, creating a concentrated dose of free <strong>fructose</strong>.</p>
-    <p>Unlike glucose, fructose is metabolized rapidly in the liver in a way that accelerates uric acid production directly. If you enjoy morning smoothies, stick to a simple ratio: roughly <strong>70% leafy greens, cucumber, or celery, 20% healthy fat or protein</strong> (such as chia seeds, flax, or plain Greek yogurt), and no more than <strong>10% tart or low-sugar fruit</strong> (berries, a wedge of lemon, or a splash of unsweetened tart cherry).</p>
-
-    <h2>4. Where Targeted Supplements &amp; Digital Guides Fit (Without Hype)</h2>
-    <p>Whenever readers ask me about products listed on health sites, I give the same grounded answer: no supplement or e-book replaces prescribed urate-lowering therapy when your doctor says you need it. Still, once your medical baseline is clear, practical tools can remove daily decision fatigue and support the habits above.</p>
-
-    <img class="mid-img" src="../images/morning-circulation/4.png" alt="Glass jar of green smoothie beside an open recipe guide on a sunlit table" loading="lazy" decoding="async">
-
-    <div class="picks">
-      <div class="picks-item">
-        <h3>1. Circulation Support: <a href="../index.html#sup1">CircO2 Nitric Oxide Booster</a></h3>
-        <p>Designed around nitric oxide production and everyday blood-flow support in a quick-dissolve lozenge—useful for readers who dislike swallowing large capsules and want to pair morning hydration with vascular support.</p>
-        <p class="caveat"><strong>Who should check first:</strong> Because nitric oxide pathways affect blood vessel tone, consult your clinician if you take blood-pressure medications, nitrates, or blood thinners.</p>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="crumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <span>Natural Remedies</span>
       </div>
-      <div class="picks-item">
-        <h3>2. Everyday Food Reference: <a href="../index.html#sup2">The Encyclopedia of Power Foods</a></h3>
-        <p>Best used as a digital kitchen lookup when you get tired of eating the same three "safe" meals. Having structured whole-food pairings in front of you makes it far easier to stay consistent through busy weeks.</p>
-        <p class="caveat"><strong>Best mindset:</strong> Treat it as an ingredient library to adapt to your own low-purine and low-fructose boundaries, not a rigid prescription.</p>
-      </div>
-      <div class="picks-item">
-        <h3>3. Structured Reset: <a href="../index.html#sup3">The Official Smoothie Diet™ 21-Day Program</a></h3>
-        <p>Helpful for readers who stall on morning meal prep and respond well to a clear, short-term roadmap. Replacing heavy, refined-carb breakfasts with fiber-forward blends can reduce decision fatigue fast.</p>
-        <p class="caveat"><strong>Important gout note:</strong> Always audit recipes for high-fructose fruits or sweetened liquids—swap in greens, cucumber, and berries where needed, and monitor blood sugar if you are diabetic or prediabetic.</p>
-      </div>
+      <div>8 min read</div>
     </div>
 
-    <h2>5. Knowing When Home Habits Are Not Enough</h2>
-    <p>Natural routines shine during the quiet weeks between flares and as steady support for overall joint comfort. They are <em>not</em> the right tool for an acute emergency. Seek prompt medical evaluation if a joint becomes intensely hot, red, and swollen with a fever, if pain prevents you from bearing weight, or if you have frequent flares despite lifestyle changes—repeated uric acid spikes can quietly damage cartilage over time even when the pain settles.</p>
+    <article class="art">
+      <span class="kicker">Natural Remedies</span>
+      <h1>Morning Circulation &amp; Whole-Food Habits When Joints Feel Stiff</h1>
+      <div class="meta">Evidence-informed perspective on gout, peripheral blood flow, and sustainable kitchen routines</div>
 
-    <h2>Further Reading &amp; Trusted Sources</h2>
-    <ul class="refs">
-      <li><a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC – Gout: Causes, Symptoms, and Self-Management</a></li>
-      <li><a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS (NIH) – Gout Overview &amp; Treatment Basics</a></li>
-    </ul>
+      <p class="lead">
+        Ask ten people living with gout or osteoarthritis what time of day frustrates them most, and almost all of them will point to the first twenty minutes after waking. Focusing solely on purine tables misses half the picture—how you rehydrate, wake up peripheral blood flow, and manage morning blood sugar quietly shapes how calm your joints feel by noon.
+      </p>
 
-    <div class="disc">
-      <p><strong>Medical disclaimer &amp; affiliate disclosure:</strong> This article is written for educational and informational purposes only and does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before starting supplements, modifying medications, or making major dietary changes. Links to products in our Recommended section are affiliate links; we may earn a commission from qualifying purchases at no extra cost to you.</p>
-    </div>
-  </article>
+      <div class="keybox">
+        <strong>Key Takeaways</strong>
+        <ul>
+          <li>Cooler overnight extremities and mild morning dehydration both reduce uric acid solubility and thicken synovial fluid.</li>
+          <li>A calm sequence—hydrate, gentle seated mobility, then low-sugar whole foods—beats aggressive morning workouts.</li>
+          <li>Green smoothies help only when you avoid the concentrated free-fructose trap from heavy fruit juices and tropical fruits.</li>
+        </ul>
+      </div>
+
+      <h2>1. Why Morning Circulation Belongs in the Gout Conversation</h2>
+      <figure class="foodimg">
+        <img src="../images/morning-circulation/1.png" alt="Clear glass of fresh water, leafy greens, and sliced cucumber on a sunlit kitchen counter" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        Improving blood flow does not magically dissolve monosodium urate crystals already settled inside a joint capsule. What healthy circulation <em>does</em> influence is the microenvironment around those joints.
+      </p>
+      <p>
+        Overnight, two quiet physiological shifts happen at once. First, core and extremity temperatures drop—cooler peripheral tissue in the feet and big toe lowers the solubility of uric acid in synovial fluid, which is why flares often announce themselves before dawn. Second, seven to eight hours without water concentrates serum urate slightly while slowing renal clearance. Jumping straight onto cold tile floors or rushing into coffee before rehydrating stacks friction on top of stiffness.
+      </p>
+
+      <h2>2. The First 30 Minutes: A Calm Sequence That Actually Works</h2>
+      <figure class="foodimg">
+        <img src="../images/morning-circulation/3.png" alt="Woman sitting on the edge of a bed gently rotating her ankle in the morning" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        Instead of treating mornings like an aggressive wellness boot camp, think in three gentle signals: <em>hydrate, mobilize, then nourish.</em> Drinking 10–12 oz of room-temperature or warm water before coffee restores plasma volume gently. Sitting on the edge of the bed for 10 slow ankle circles each way acts like a quiet pump for calf veins and circulates synovial fluid before your joints carry full body weight.
+      </p>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Window</th>
+              <th>Simple Action</th>
+              <th>Why It Helps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Minutes 0–5</strong></td>
+              <td>10–12 oz room-temperature water before coffee</td>
+              <td>Restores plasma volume and wakes up kidney filtration gently</td>
+            </tr>
+            <tr>
+              <td><strong>Minutes 5–12</strong></td>
+              <td>Seated ankle circles &amp; gentle toe flexes</td>
+              <td>Moves synovial fluid and encourages venous return before standing</td>
+            </tr>
+            <tr>
+              <td><strong>Minutes 12–30</strong></td>
+              <td>Low-sugar, fiber-forward breakfast</td>
+              <td>Avoids insulin spikes that slow uric acid excretion by the kidneys</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Whole Foods, Nitric Oxide, and the Smoothie Fructose Trap</h2>
+      <figure class="foodimg">
+        <img src="../images/morning-circulation/2.png" alt="Hands preparing kale, celery, cucumber, and ginger beside a blender on a wooden counter" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        Leafy greens like spinach, arugula, and kale do double duty. Besides potassium, magnesium, and vitamin C, nitrate-rich vegetables supply raw precursors your body uses to produce <strong>nitric oxide (NO)</strong>—a signaling molecule that helps blood vessels relax and widen.
+      </p>
+      <p>
+        That is where smoothies help—provided you dodge the <strong>fructose trap</strong>. Blending mango, pineapple, banana, and fruit juice delivers a concentrated load of free fructose, which the liver metabolizes rapidly in a way that accelerates uric acid production. Aim for roughly <strong>70% leafy greens, cucumber, or celery, 20% healthy fat or protein</strong> (chia, flax, or plain Greek yogurt), and no more than <strong>10% low-sugar fruit</strong> (berries or lemon).
+      </p>
+
+      <h2>4. Where Supplements &amp; Digital Guides Fit (Without Hype)</h2>
+      <figure class="foodimg">
+        <img src="../images/morning-circulation/4.png" alt="Glass jar of green smoothie beside an open recipe guide on a sunlit table" loading="lazy" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>
+        No supplement or e-book replaces prescribed urate-lowering therapy when your doctor recommends it. Still, once your medical baseline is in place, practical tools can lower daily decision fatigue and reinforce the habits above.
+      </p>
+
+      <div class="pbox">
+        <div class="pbox-item">
+          <strong>1. Circulation Support: <a href="../index.html#sup1">CircO2 Nitric Oxide Booster</a></strong>
+          <p>Positioned around nitric oxide production and everyday blood-flow support in a quick-dissolve lozenge—useful for readers who dislike large capsules.</p>
+          <p class="caveat">Check first with your clinician if you take blood-pressure medications, nitrates, or blood thinners.</p>
+        </div>
+        <div class="pbox-item">
+          <strong>2. Everyday Food Reference: <a href="../index.html#sup2">The Encyclopedia of Power Foods</a></strong>
+          <p>Works best as a digital kitchen lookup when you tire of repeating the same three “safe” meals and want structured whole-food pairings.</p>
+          <p class="caveat">Treat it as an ingredient library to adapt to your own low-purine and low-fructose boundaries.</p>
+        </div>
+        <div class="pbox-item">
+          <strong>3. Structured Reset: <a href="../index.html#sup3">The Official Smoothie Diet™ 21-Day Program</a></strong>
+          <p>Helpful if you stall on morning meal prep and respond well to a short, pre-mapped liquid/produce habit.</p>
+          <p class="caveat">Always audit recipes for high-fructose fruits or sweetened liquids, and monitor blood sugar if needed.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>When Home Habits Are Not Enough</strong>
+        Seek prompt medical evaluation if a joint becomes intensely hot, red, and swollen with a fever, if pain stops you from bearing weight, or if flares keep returning despite lifestyle changes—repeated uric acid spikes can quietly damage cartilage over time.
+      </div>
+
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Can nitric oxide support replace gout medication?</summary>
+          <p>No. Healthy blood flow supports comfort and tissue recovery, but it does not dissolve existing urate crystals or replace prescribed urate-lowering therapy.</p>
+        </details>
+        <details>
+          <summary>Are all green smoothies safe for people with gout?</summary>
+          <p>Not automatically. Vegetable-heavy blends with small amounts of berries or lemon are generally gentle, while fruit-juice-heavy smoothies can raise free fructose intake.</p>
+        </details>
+      </div>
+
+      <div class="foot">
+        Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC – Gout</a> &middot; <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS (NIH) – Gout</a>.<br>
+        Educational reference only; not a substitute for personalized medical advice. Links to our recommended section may earn an affiliate commission at no extra cost to you.
+      </div>
+    </article>
+  </div>
 </body>
 </html>
