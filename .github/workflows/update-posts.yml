@@ -1,0 +1,74 @@
+name: Sync StillWell Posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "post/**/*.html"
+      - ".github/workflows/update-posts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build posts.json and sync index.html
+        run: |
+          node - <<'EOF'
+          const fs = require("fs");
+          const path = require("path");
+
+          const postDir = "post";
+          if (!fs.existsSync(postDir)) process.exit(0);
+
+          const getMeta = (html, name) => {
+            const m = html.match(new RegExp(`<meta\\s+name=["']${name}["']\\s+content=["']([^"']*)["']`, "i"));
+            return m ? m[1].trim() : "";
+          };
+
+          const files = fs.readdirSync(postDir).filter(f => f.endsWith(".html"));
+          const posts = files.map(file => {
+            const html = fs.readFileSync(path.join(postDir, file), "utf8");
+            const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+            const title = getMeta(html, "sw:title") || (titleMatch ? titleMatch[1].trim() : file);
+            const category = getMeta(html, "sw:category") || "Natural Remedies";
+            const date = getMeta(html, "sw:date") || "2026-01-01";
+            const read = Number(getMeta(html, "sw:read") || 5);
+            const image = getMeta(html, "sw:image") || `images/${file.replace(/\.html$/, "")}/1.png`;
+            const excerpt = getMeta(html, "sw:excerpt") || "";
+            return { category, read, title, excerpt, url: `post/${file}`, image, date };
+          }).sort((a, b) => b.date.localeCompare(a.date));
+
+          fs.writeFileSync("posts.json", JSON.stringify(posts, null, 2) + "\n");
+
+          const dataRows = posts.map(p => [
+            p.category, p.read, p.title, p.excerpt, p.url, p.image
+          ]);
+
+          let indexHtml = fs.readFileSync("index.html", "utf8");
+          const startTag = "<!-- POSTS_DATA_START -->";
+          const endTag = "<!-- POSTS_DATA_END -->";
+          const block = `${startTag}\n<script>window.__STILLWELL_POSTS__ = ${JSON.stringify(dataRows)};</script>\n${endTag}`;
+
+          if (indexHtml.includes(startTag) && indexHtml.includes(endTag)) {
+            indexHtml = indexHtml.replace(
+              new RegExp(`${startTag}[\\s\\S]*?${endTag}`),
+              block
+            );
+            fs.writeFileSync("index.html", indexHtml);
+          }
+          EOF
+
+      - name: Commit updated posts metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts.json index.html
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync StillWell posts index"
+            git push
+          fi
