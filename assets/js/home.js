@@ -7,7 +7,11 @@
       cream: "images/supplements/smoothie-diet.png"
     },
     KEYS: ["veg", "water", "leaf", "cherry", "veg", "leaf"],
-    normalizeSrc: function (s) { return String(s || "").trim().replace(/^(\.\/|\/)+/, ""); },
+    normalizeSrc: function (s) { return String(s || "").trim().replace(/^(\.\/|\/)+/, "").replace(/^(\.\.\/)+/, ""); },
+    candidatesFor: function (src) {
+      var clean = String(src || "").trim().replace(/^(\.\/|\/)+/, "").replace(/^(\.\.\/)+/, "");
+      return clean ? [clean] : [];
+    },
     svgFallback: function () { return ""; }
   };
 
@@ -39,7 +43,7 @@
     };
     document.querySelectorAll("[data-slot]").forEach(function (slot) {
       var key = slot.getAttribute("data-slot");
-      var src = media.normalizeSrc(media.PHOTOS[key]);
+      var src = media.normalizeSrc(media.PHOTOS[key], "");
       var alt = alts[key] || key;
       if (!src) {
         slot.innerHTML = media.svgFallback(key, alt);
@@ -101,8 +105,10 @@
       var mins = item[1] || 5;
       var title = decodeEntities(item[2]).replace(/\s*\|\s*StillWell$/i, "");
       var url = item[4] || "#";
-      var imgSrc = media.normalizeSrc(item[5], url);
       var key = media.KEYS[idx % media.KEYS.length];
+      var candidates = typeof media.candidatesFor === "function"
+        ? media.candidatesFor(item[5], url)
+        : [media.normalizeSrc(item[5], url)].filter(Boolean);
 
       var article = document.createElement("article");
       article.className = "read-item";
@@ -112,20 +118,21 @@
 
       var thumb = document.createElement("span");
       thumb.className = "read-thumb";
-      if (imgSrc) {
+      if (candidates.length) {
         var img = document.createElement("img");
-        img.src = imgSrc;
+        var i = 0;
         img.alt = title;
         img.decoding = "async";
         if (idx >= 4) img.loading = "lazy";
         img.addEventListener("error", function () {
-          if (img.dataset.triedFallback !== "1" && imgSrc !== "images/1.jpg") {
-            img.dataset.triedFallback = "1";
-            img.src = "images/1.jpg";
-            return;
+          i += 1;
+          if (i < candidates.length) {
+            img.src = candidates[i];
+          } else {
+            thumb.innerHTML = media.svgFallback(key, title);
           }
-          thumb.innerHTML = media.svgFallback(key, title);
         });
+        img.src = candidates[0];
         thumb.appendChild(img);
       } else {
         thumb.innerHTML = media.svgFallback(key, title);
