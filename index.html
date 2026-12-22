@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StillWell — Calm Habits &amp; Evidence-Informed Joint Comfort</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e5a3c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='25' letter-spacing='1' fill='%23fff6d6'%3ESW%3C/text%3E%3Crect x='16' y='48' width='32' height='4' rx='2' fill='%23f2c94c'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Homepage of StillWell, a US-focused health website about calm habits, whole-food nutrition, and natural home remedies for gout and arthritis. Large readable type in deep green, pale yellow and white.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -37,8 +38,11 @@ a { color: inherit; }
 
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bg); border-bottom: 2px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
-.logo { font-size: 1.35rem; font-weight: 700; color: var(--green); text-decoration: none; }
-.logo span { display: block; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.logo { display: inline-flex; align-items: center; gap: 12px; font-size: 1.35rem; font-weight: 700; color: var(--green); text-decoration: none; }
+.logo-mark { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; background: var(--green); color: var(--cream); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: Fraunces, Georgia, "Times New Roman", serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1; box-shadow: 0 4px 12px rgba(21, 69, 48, 0.16); }
+.logo-mark::after { content: ""; width: 20px; height: 2.5px; border-radius: 99px; background: var(--gold); }
+.logo-text { display: block; line-height: 1.15; }
+.logo span.sub { display: block; font-family: "Source Sans 3", system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 nav ul { list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; }
 nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 nav a:hover { background: var(--soft); }
@@ -167,7 +171,8 @@ footer { background: #173a29; color: #e1ece5; padding: 56px 0 40px; font-size: 1
 footer a { color: #ffe9a3; }
 .fcols { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 footer .logo { color: #fff; }
-footer .logo span { color: #c7d9ce; }
+footer .logo-mark { background: var(--cream); color: var(--green-d); box-shadow: none; }
+footer .logo span.sub { color: #c7d9ce; }
 footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3; text-decoration: none; }
 .disc { background: rgba(255,255,255,.07); border-radius: 14px; padding: 24px; }
 .disc h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; }
@@ -195,7 +200,10 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 <a class="skip" href="#remedies">Skip to articles</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#home">StillWell<span>Calm habits &amp; relief</span></a>
+    <a class="logo" href="#home">
+      <span class="logo-mark" aria-hidden="true">SW</span>
+      <span class="logo-text">StillWell<span class="sub">Calm habits &amp; relief</span></span>
+    </a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <ul>
@@ -352,7 +360,10 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <span class="logo">StillWell<span>Calm habits &amp; relief</span></span>
+      <span class="logo">
+        <span class="logo-mark" aria-hidden="true">SW</span>
+        <span class="logo-text">StillWell<span class="sub">Calm habits &amp; relief</span></span>
+      </span>
       <a class="btn primary" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Visit Our Facebook Page</a>
     </div>
     <div class="disc">
@@ -360,142 +371,4 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
       <p>The information on StillWell is provided for educational and informational purposes only and is not medical advice. It is not a substitute for professional diagnosis, treatment, or the advice of your physician or other qualified health provider. Reading this site does not create a doctor-patient relationship.</p>
       <p>Never disregard professional medical advice or delay seeking it because of something you read here. If you think you may have a medical emergency, call 911 or your local emergency number right away. Consult your doctor before changing your diet, starting supplements, or using any natural remedy.</p>
       <p>These statements have not been evaluated by the U.S. Food and Drug Administration. Products mentioned are not intended to diagnose, treat, cure, or prevent any disease.</p>
-      <p><strong>Affiliate disclosure:</strong> Some links on this site are affiliate links, and we may earn a commission from qualifying purchases at no extra cost to you.</p>
-      <p>Further reading: <a href="https://www.cdc.gov/arthritis/gout/" target="_blank" rel="noopener">CDC: Gout</a> and <a href="https://www.niams.nih.gov/health-topics/gout" target="_blank" rel="noopener">NIAMS: Gout</a>.</p>
-    </div>
-    <p class="copy">&copy; <span id="year">2026</span> StillWell. All rights reserved.</p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  var data = [
-    ["Diet & Nutrition", 6, "12 Low-Purine Foods That May Help Lower Uric Acid", "Discover which fruits, vegetables and whole grains are gentle on your joints, and what to limit during a flare.", "post/12-low-purine-foods.html", "images/1.jpg"],
-    ["Natural Remedies", 5, "7 Natural Ways to Calm a Gout Flare at Home", "From water and rest to cool compresses, simple steps that can bring comfort while a flare passes.", "post/7-natural-ways-to-calm-a-gout-flare.html", "images/7-natural-ways/1.png"],
-    ["Pain Relief", 7, "Gentle Daily Habits to Ease Arthritis Joint Pain", "Moist warmth, synovial fluid movement, pacing rules, and joint-friendly leverage that keep stiff joints moving.", "post/gentle-daily-habits-for-arthritis-joint-pain.html", "images/arthritis-daily-habits/1.png"],
-    ["Natural Remedies", 8, "Morning Circulation & Whole-Food Habits When Joints Feel Stiff", "Why blood flow, overnight dehydration, and the smoothie fructose trap matter—plus how to pair calm habits with smart tools.", "post/morning-circulation-whole-food-habits.html", "images/morning-circulation/1.png"],
-    ["Diet & Nutrition", 7, "Hidden Gout Triggers: Why “Healthy” Drinks and Sauces Still Spark Flares", "Even after cutting steak and beer, hidden fructose, concentrated broths, and everyday sauces can push uric acid up—here is how to spot them.", "post/hidden-gout-triggers-drinks-sauces.html", "images/hidden-gout-triggers/1.png"],
-    ["Pain Relief", 8, "Beyond the Flare: Healing the Physical and Emotional Toll of Gout & Arthritis", "Sleep, nervous-system calm, recovery routines, and where supportive tools fit alongside medical care.", "post/beyond-the-flare.html", "images/beyond-the-flare/1.png"]
-  ];
-
-  var PHOTOS = {
-    hero: "images/hero-main.png",
-    veg: "",
-    cherry: "",
-    water: "",
-    leaf: "",
-    supplement: "images/supplements/circo2.jpg",
-    test: "images/supplements/power-foods.png",
-    cream: "images/supplements/smoothie-diet.png"
-  };
-  var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
-  var BG = {
-    cherry: ["#fde1e3", "#fff4e0"], veg: ["#d9efd8", "#f3fbe9"], water: ["#dff2f0", "#fffbe0"], leaf: ["#e3f1e5", "#fff6d6"],
-    hero: ["#dcefdc", "#fff6d6"], supplement: ["#f3f7e8", "#e0efe4"], test: ["#e6f0f4", "#eef7ef"], cream: ["#fdf3dc", "#e3f2e6"]
-  };
-  var S = {
-    cherry: '<path d="M165 40C150 70 130 100 118 128M165 40C175 75 190 100 198 125" stroke="#3f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M165 40q38-26 66-6q-30 26-66 6z" fill="#3f8f5b"/><circle cx="118" cy="146" r="30" fill="#b3202f"/><circle cx="200" cy="144" r="30" fill="#c2283a"/><circle cx="108" cy="136" r="7" fill="#fff" opacity=".45"/><circle cx="190" cy="134" r="7" fill="#fff" opacity=".45"/>',
-    veg: '<path d="M52 168L118 98L138 118Z" fill="#f08a24"/><path d="M118 98q-8-26 6-34M118 98q4-28 26-30" stroke="#3f7d4f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="156" y="112" width="18" height="46" rx="6" fill="#8fc58f"/><circle cx="165" cy="92" r="22" fill="#3f8f5b"/><circle cx="142" cy="106" r="17" fill="#4aa06a"/><circle cx="188" cy="106" r="17" fill="#4aa06a"/><circle cx="238" cy="130" r="32" fill="#d94b3d"/><path d="M226 100q12 10 24 0q-6 14-12 14q-6 0-12-14z" fill="#3f8f5b"/>',
-    water: '<path d="M108 52h104l-10 112q-1 10-11 10h-62q-10 0-11-10z" fill="#fff" fill-opacity=".7" stroke="#8cc7bc" stroke-width="4"/><path d="M112 82h96l-6 80q-1 8-10 8h-64q-9 0-10-8z" fill="#bfe6df" fill-opacity=".8"/><circle cx="206" cy="58" r="28" fill="#f6d44d" stroke="#e7b81c" stroke-width="4"/><path d="M206 30v56M178 58h56M186 38l40 40M226 38l-40 40" stroke="#fff3a8" stroke-width="3"/><ellipse cx="138" cy="66" rx="16" ry="8" fill="#4aa06a" transform="rotate(-25 138 66)"/><ellipse cx="156" cy="58" rx="14" ry="7" fill="#3f8f5b" transform="rotate(20 156 58)"/>',
-    leaf: '<path d="M70 160C60 90 110 40 190 36c4 80-40 128-120 124z" fill="#4aa06a"/><path d="M70 160C100 110 140 78 180 50" stroke="#e9f5ea" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M190 170c-6-50 20-90 70-104c10 52-14 92-70 104z" fill="#7cc496"/>',
-    hero: '<path d="M62 118h196q-8 62-98 62t-98-62z" fill="#c58b52"/><rect x="56" y="110" width="208" height="14" rx="7" fill="#d9a066"/><circle cx="112" cy="98" r="24" fill="#e8553d"/><circle cx="160" cy="84" r="28" fill="#f6c445"/><circle cx="210" cy="100" r="22" fill="#6bb36f"/><circle cx="136" cy="102" r="18" fill="#b3202f"/><path d="M160 56q22-24 46-14q-16 22-46 14z" fill="#3f8f5b"/><path d="M96 74q-18-18-4-34q16 16 4 34z" fill="#4aa06a"/>',
-    supplement: '<rect x="124" y="70" width="72" height="104" rx="14" fill="#1e5a3c"/><rect x="130" y="46" width="60" height="28" rx="7" fill="#f2c94c"/><rect x="134" y="104" width="52" height="44" rx="7" fill="#fff6d6"/><circle cx="160" cy="126" r="10" fill="#b3202f"/><rect x="214" y="140" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(-20 229 147)"/><rect x="236" y="120" width="30" height="14" rx="7" fill="#7cc496" transform="rotate(25 251 127)"/><rect x="66" y="146" width="30" height="14" rx="7" fill="#f2c94c" transform="rotate(15 81 153)"/>',
-    test: '<rect x="112" y="30" width="96" height="140" rx="12" fill="#1e5a3c"/><rect x="124" y="44" width="72" height="112" rx="6" fill="#fff6d6"/><path d="M136 74h48M136 96h36" stroke="#1e5a3c" stroke-width="6" stroke-linecap="round"/><circle cx="152" cy="130" r="12" fill="#4aa06a"/><circle cx="174" cy="126" r="8" fill="#f2c94c"/>',
-    cream: '<path d="M126 68h68l-10 96q-1 10-11 10h-26q-10 0-11-10z" fill="#fff" fill-opacity=".8" stroke="#1e5a3c" stroke-width="4"/><path d="M130 92h60l-6 70q-1 7-9 7h-30q-8 0-9-7z" fill="#4aa06a"/><path d="M160 92l18-50" stroke="#f2c94c" stroke-width="6" stroke-linecap="round"/><circle cx="144" cy="118" r="8" fill="#fff6d6" opacity=".8"/>'
-  };
-  function art(k) {
-    var c = BG[k];
-    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/>' + S[k] + '</svg>');
-  }
-  function pic(k) {
-    var alts = {
-      supplement: "CircO2 Nitric Oxide Booster – 30 Quick-Dissolve Tabs",
-      test: "The Encyclopedia of Power Foods – digital nutrition guide",
-      cream: "The Official Smoothie Diet 21-Day Program – digital guide"
-    };
-    var alt = alts[k] || "";
-    return '<img src="' + (PHOTOS[k] || art(k)) + '" alt="' + alt + '" loading="lazy" decoding="async" data-k="' + k + '">';
-  }
-  document.addEventListener("error", function (e) {
-    var t = e.target;
-    if (t && t.tagName === "IMG" && t.dataset.k && !t.dataset.f) { t.dataset.f = "1"; t.src = art(t.dataset.k); }
-  }, true);
-  document.querySelectorAll("[data-slot]").forEach(function (f) { f.innerHTML = pic(f.getAttribute("data-slot")); });
-
-  var topics = ["All"].concat(data.map(function (d) { return d[0]; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
-  var topic = "All", query = "";
-  var list = document.getElementById("articles"), empty = document.getElementById("empty");
-  var filters = document.getElementById("filters"), q = document.getElementById("q");
-  var hashMap = { "#diet": "Diet & Nutrition", "#remedies": "Natural Remedies", "#pain": "Pain Relief" };
-  var topicIdMap = { "Diet & Nutrition": "diet", "Natural Remedies": "remedies", "Pain Relief": "pain" };
-
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
-  function render() {
-    var n = 0, html = "";
-    data.forEach(function (d, i) {
-      var hay = (d[0] + " " + d[2] + " " + d[3]).toLowerCase();
-      if ((topic === "All" || d[0] === topic) && hay.indexOf(query) !== -1) {
-        n++;
-        var fallbackKey = KEYS[i % KEYS.length] || "leaf";
-        var imgTag = d[5]
-          ? '<img src="' + esc(d[5]) + '" alt="' + esc(d[2]) + '" loading="lazy" decoding="async" data-k="' + fallbackKey + '">'
-          : pic(fallbackKey);
-        html += '<article class="card"><figure class="img">' + imgTag + '</figure><div class="meta"><span class="tag">' + esc(d[0]) + '</span><span>' + d[1] + ' min read</span></div><h3>' + esc(d[2]) + '</h3><p>' + esc(d[3]) + '</p><a class="btn ghost" href="' + esc(d[4] || "#") + '">Read More</a></article>';
-      }
-    });
-    list.innerHTML = html;
-    empty.style.display = n ? "none" : "block";
-  }
-  function drawFilters() {
-    filters.innerHTML = topics.map(function (t) {
-      var idAttr = topicIdMap[t] ? ' id="' + topicIdMap[t] + '"' : '';
-      return '<button type="button"' + idAttr + ' aria-pressed="' + (t === topic) + '" data-t="' + esc(t) + '">' + esc(t) + '</button>';
-    }).join("");
-  }
-  function applyHash() {
-    var mapped = hashMap[location.hash.toLowerCase()];
-    if (mapped) {
-      topic = mapped;
-      drawFilters();
-      render();
-      document.getElementById("remedies").scrollIntoView();
-    }
-  }
-  filters.addEventListener("click", function (e) {
-    var t = e.target.getAttribute("data-t");
-    if (t) { topic = t; drawFilters(); render(); }
-  });
-  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
-    a.addEventListener("click", function () {
-      var mapped = hashMap[a.getAttribute("href").toLowerCase()];
-      if (mapped) { topic = mapped; drawFilters(); render(); }
-    });
-  });
-  window.addEventListener("hashchange", applyHash);
-  q.addEventListener("input", function () { query = q.value.trim().toLowerCase(); render(); });
-  document.getElementById("sform").addEventListener("submit", function (e) {
-    e.preventDefault();
-    query = q.value.trim().toLowerCase();
-    render();
-    document.getElementById("remedies").scrollIntoView();
-  });
-  document.getElementById("reset").addEventListener("click", function (e) {
-    e.preventDefault(); q.value = ""; query = ""; topic = "All"; drawFilters(); render();
-  });
-  drawFilters();
-  render();
-  applyHash();
-
-  var btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
-  btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  nav.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
-  });
-  document.getElementById("year").textContent = new Date().getFullYear();
-})();
-</script>
-</body>
-</html>
+      <p><strong>Affiliate
