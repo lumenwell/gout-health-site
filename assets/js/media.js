@@ -6,6 +6,15 @@ window.STILLWELL_MEDIA = (function () {
     cream: "images/supplements/smoothie-diet.png"
   };
 
+  var SLUG_PHOTOS = {
+    "12-low-purine-foods": ["images/12-low-purine-foods/1.png", "images/1.jpg"],
+    "7-natural-ways-to-calm-a-gout-flare": ["images/7-natural-ways/1.png", "images/7-natural-ways-to-calm-a-gout-flare/1.png"],
+    "beyond-the-flare": ["images/beyond-the-flare/1.png"],
+    "gentle-daily-habits-for-arthritis-joint-pain": ["images/arthritis-daily-habits/1.png", "images/gentle-daily-habits-for-arthritis-joint-pain/1.png"],
+    "hidden-gout-triggers-drinks-sauces": ["images/hidden-gout-triggers/1.png"],
+    "morning-circulation-whole-food-habits": ["images/morning-circulation/1.png"]
+  };
+
   var KEYS = ["veg", "water", "leaf", "cherry", "veg", "leaf"];
 
   var BG = {
@@ -37,6 +46,21 @@ window.STILLWELL_MEDIA = (function () {
     return "";
   }
 
+  function candidatesFor(src, url) {
+    var list = [];
+    var primary = normalizeSrc(src, "");
+    if (primary) list.push(primary);
+    var match = String(url || "").match(/post\/([^/.]+)\.html/i);
+    var slug = match ? match[1] : "";
+    if (slug && SLUG_PHOTOS[slug]) {
+      SLUG_PHOTOS[slug].forEach(function (p) {
+        var cp = normalizeSrc(p, "");
+        if (cp && list.indexOf(cp) === -1) list.push(cp);
+      });
+    }
+    return list;
+  }
+
   function svgFallback(key, alt) {
     var k = S[key] ? key : "hero";
     var c = BG[k] || ["#dcefdc", "#fff6d6"];
@@ -44,5 +68,11 @@ window.STILLWELL_MEDIA = (function () {
     return '<svg viewBox="0 0 320 200" role="img" aria-label="' + safeAlt + '"><defs><linearGradient id="g-' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + c[0] + '"/><stop offset="100%" stop-color="' + c[1] + '"/></linearGradient></defs><rect width="320" height="200" fill="url(#g-' + k + ')"/>' + S[k] + "</svg>";
   }
 
-  return { PHOTOS: PHOTOS, KEYS: KEYS, normalizeSrc: normalizeSrc, svgFallback: svgFallback };
+  return {
+    PHOTOS: PHOTOS,
+    KEYS: KEYS,
+    normalizeSrc: normalizeSrc,
+    candidatesFor: candidatesFor,
+    svgFallback: svgFallback
+  };
 })();
