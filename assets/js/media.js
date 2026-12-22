@@ -7,10 +7,10 @@ window.STILLWELL_MEDIA = (function () {
   };
 
   var SLUG_PHOTOS = {
-    "12-low-purine-foods": ["images/12-low-purine-foods/1.png", "images/1.jpg"],
-    "7-natural-ways-to-calm-a-gout-flare": ["images/7-natural-ways/1.png", "images/7-natural-ways-to-calm-a-gout-flare/1.png"],
+    "12-low-purine-foods": ["images/1.jpg"],
+    "7-natural-ways-to-calm-a-gout-flare": ["images/7-natural-ways/1.png"],
     "beyond-the-flare": ["images/beyond-the-flare/1.png"],
-    "gentle-daily-habits-for-arthritis-joint-pain": ["images/arthritis-daily-habits/1.png", "images/gentle-daily-habits-for-arthritis-joint-pain/1.png"],
+    "gentle-daily-habits-for-arthritis-joint-pain": ["images/arthritis-daily-habits/1.png"],
     "hidden-gout-triggers-drinks-sauces": ["images/hidden-gout-triggers/1.png"],
     "morning-circulation-whole-food-habits": ["images/morning-circulation/1.png"]
   };
@@ -46,18 +46,20 @@ window.STILLWELL_MEDIA = (function () {
     return "";
   }
 
-  function candidatesFor(src, url) {
+ function candidatesFor(src, url) {
     var list = [];
-    var primary = normalizeSrc(src, "");
-    if (primary) list.push(primary);
     var match = String(url || "").match(/post\/([^/.]+)\.html/i);
     var slug = match ? match[1] : "";
+
     if (slug && SLUG_PHOTOS[slug]) {
       SLUG_PHOTOS[slug].forEach(function (p) {
         var cp = normalizeSrc(p, "");
         if (cp && list.indexOf(cp) === -1) list.push(cp);
       });
     }
+
+    var primary = normalizeSrc(src, "");
+    if (primary && list.indexOf(primary) === -1) list.push(primary);
     return list;
   }
 
