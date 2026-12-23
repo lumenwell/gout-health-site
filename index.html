@@ -91,7 +91,10 @@
         <h2>Latest Articles</h2>
         <p>Filter by topic or search above. Every guide links to related reads so you can keep exploring.</p>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
+      <div class="filter-bar">
+        <button class="btn ghost filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Filter topics</button>
+        <div class="filters" id="filters" role="group" aria-label="Filter by topic" hidden></div>
+      </div>
       <div class="reads-grid" id="articles" aria-live="polite"></div>
       <p class="empty" id="empty">No articles match your search. Try a simpler word, or <a href="#remedies" id="reset">show all articles</a>.</p>
     </div>
