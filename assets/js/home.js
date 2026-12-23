@@ -227,7 +227,29 @@
 
   var yr = document.getElementById("year");
   if (yr) yr.textContent = String(new Date().getFullYear());
+var navTopicMap = {
+    "#diet": "Diet & Nutrition",
+    "#pain": "Pain Relief",
+    "#remedies": "All"
+  };
 
+  document.querySelectorAll('header nav a[href^="#"]').forEach(function (link) {
+    var href = link.getAttribute("href");
+    if (!Object.prototype.hasOwnProperty.call(navTopicMap, href)) return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      activeTopic = navTopicMap[href];
+      filtersOpen = true;
+      searchQuery = "";
+      if (qEl) qEl.value = "";
+      renderFilters();
+      renderArticles();
+      if (nav) nav.classList.remove("open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      var rem = document.getElementById("remedies");
+      if (rem) rem.scrollIntoView({ behavior: "smooth" });
+    });
+  });
   renderSlots();
   renderFilters();
   renderArticles();
