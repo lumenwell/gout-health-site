@@ -7,7 +7,9 @@
       cream: "images/supplements/smoothie-diet.png"
     },
     KEYS: ["veg", "water", "leaf", "cherry", "veg", "leaf"],
-    normalizeSrc: function (s) { return String(s || "").trim().replace(/^(\.\/|\/)+/, "").replace(/^(\.\.\/)+/, ""); },
+    normalizeSrc: function (s) {
+      return String(s || "").trim().replace(/^(\.\/|\/)+/, "").replace(/^(\.\.\/)+/, "");
+    },
     candidatesFor: function (src) {
       var clean = String(src || "").trim().replace(/^(\.\/|\/)+/, "").replace(/^(\.\.\/)+/, "");
       return clean ? [clean] : [];
@@ -27,6 +29,13 @@
   var data = (Array.isArray(window.__STILLWELL_POSTS__) && window.__STILLWELL_POSTS__.length)
     ? window.__STILLWELL_POSTS__
     : fallbackPosts;
+
+  var DEFAULT_TOPICS = ["All", "Diet & Nutrition", "Natural Remedies", "Pain Relief"];
+  var TOPIC_KEYWORDS = {
+    "Diet & Nutrition": ["food", "foods", "purine", "uric", "drink", "drinks", "sauce", "sauces", "diet", "fructose"],
+    "Natural Remedies": ["remedy", "remedies", "flare", "circulation", "water", "compress", "natural"],
+    "Pain Relief": ["pain", "arthritis", "joint", "joints", "stiff", "beyond the flare", "relief"]
+  };
 
   function decodeEntities(str) {
     var el = document.createElement("textarea");
@@ -63,16 +72,26 @@
 
   var activeTopic = "All";
   var searchQuery = "";
+  var filtersOpen = false;
+  var filterToggleEl = document.getElementById("filter-toggle");
   var filtersEl = document.getElementById("filters");
   var articlesEl = document.getElementById("articles");
   var emptyEl = document.getElementById("empty");
 
   function renderFilters() {
-    var topics = ["All"];
+    if (!filtersEl) return;
+    var topics = DEFAULT_TOPICS.slice();
     data.forEach(function (item) {
-      var cat = decodeEntities(item[0]);
+      if (!Array.isArray(item)) return;
+      var cat = decodeEntities(item[0]).trim();
       if (cat && topics.indexOf(cat) === -1) topics.push(cat);
     });
+
+    filtersEl.hidden = !filtersOpen;
+    if (filterToggleEl) {
+      filterToggleEl.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
+    }
+
     filtersEl.innerHTML = "";
     topics.forEach(function (topic) {
       var btn = document.createElement("button");
@@ -89,19 +108,26 @@
   }
 
   function renderArticles() {
+    if (!articlesEl) return;
     var q = searchQuery.trim().toLowerCase();
     var filtered = data.filter(function (item) {
-      var cat = decodeEntities(item[0]);
+      if (!Array.isArray(item)) return false;
+      var cat = decodeEntities(item[0]).trim();
       var title = decodeEntities(item[2]);
       var excerpt = decodeEntities(item[3]);
-      var okTopic = activeTopic === "All" || cat === activeTopic;
-      var okQuery = !q || (title + " " + excerpt + " " + cat).toLowerCase().indexOf(q) !== -1;
+      var hay = (title + " " + excerpt + " " + cat).toLowerCase();
+      var kw = TOPIC_KEYWORDS[activeTopic] || [];
+      var okTopic =
+        activeTopic === "All" ||
+        cat.toLowerCase() === activeTopic.toLowerCase() ||
+        kw.some(function (k) { return hay.indexOf(k) !== -1; });
+      var okQuery = !q || hay.indexOf(q) !== -1;
       return okTopic && okQuery;
     });
 
     articlesEl.innerHTML = "";
     filtered.forEach(function (item, idx) {
-      var cat = decodeEntities(item[0]);
+      var cat = decodeEntities(item[0]).trim();
       var mins = item[1] || 5;
       var title = decodeEntities(item[2]).replace(/\s*\|\s*StillWell$/i, "");
       var url = item[4] || "#";
@@ -150,34 +176,54 @@
       articlesEl.appendChild(article);
     });
 
-    emptyEl.style.display = filtered.length ? "none" : "block";
+    if (emptyEl) emptyEl.style.display = filtered.length ? "none" : "block";
   }
 
-  document.getElementById("sform").addEventListener("submit", function (e) {
-    e.preventDefault();
-    searchQuery = document.getElementById("q").value || "";
-    renderArticles();
-    document.getElementById("remedies").scrollIntoView({ behavior: "smooth" });
-  });
-  document.getElementById("q").addEventListener("input", function (e) {
-    searchQuery = e.target.value || "";
-    renderArticles();
-  });
-  document.getElementById("reset").addEventListener("click", function (e) {
-    e.preventDefault();
-    activeTopic = "All";
-    searchQuery = "";
-    document.getElementById("q").value = "";
-    renderFilters();
-    renderArticles();
-  });
+  var sform = document.getElementById("sform");
+  var qEl = document.getElementById("q");
+  var resetEl = document.getElementById("reset");
+
+  if (sform) {
+    sform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      searchQuery = qEl ? qEl.value || "" : "";
+      renderArticles();
+      var rem = document.getElementById("remedies");
+      if (rem) rem.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  if (qEl) {
+    qEl.addEventListener("input", function (e) {
+      searchQuery = e.target.value || "";
+      renderArticles();
+    });
+  }
+  if (resetEl) {
+    resetEl.addEventListener("click", function (e) {
+      e.preventDefault();
+      activeTopic = "All";
+      searchQuery = "";
+      if (qEl) qEl.value = "";
+      renderFilters();
+      renderArticles();
+    });
+  }
+
+  if (filterToggleEl) {
+    filterToggleEl.addEventListener("click", function () {
+      filtersOpen = !filtersOpen;
+      renderFilters();
+    });
+  }
 
   var menuBtn = document.getElementById("menu-btn");
   var nav = document.getElementById("nav");
-  menuBtn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
 
   var yr = document.getElementById("year");
   if (yr) yr.textContent = String(new Date().getFullYear());
