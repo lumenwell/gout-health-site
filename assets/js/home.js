@@ -39,7 +39,7 @@
 
   function decodeEntities(str) {
     var el = document.createElement("textarea");
-    el.innerHTML = str || "";
+    el.innerHTML = str == null ? "" : String(str);
     return el.value;
   }
 
@@ -52,7 +52,7 @@
     };
     document.querySelectorAll("[data-slot]").forEach(function (slot) {
       var key = slot.getAttribute("data-slot");
-      var src = media.normalizeSrc(media.PHOTOS[key], "");
+      var src = media.normalizeSrc((media.PHOTOS && media.PHOTOS[key]) || "", "");
       var alt = alts[key] || key;
       if (!src) {
         slot.innerHTML = media.svgFallback(key, alt);
@@ -73,10 +73,13 @@
   var activeTopic = "All";
   var searchQuery = "";
   var filtersOpen = false;
+  var PER_PAGE = 8; 
+  var currentPage = 1;
   var filterToggleEl = document.getElementById("filter-toggle");
   var filtersEl = document.getElementById("filters");
   var articlesEl = document.getElementById("articles");
   var emptyEl = document.getElementById("empty");
+  var paginationEl = document.getElementById("pagination");
 
   function renderFilters() {
     if (!filtersEl) return;
@@ -100,11 +103,55 @@
       btn.setAttribute("aria-pressed", topic === activeTopic ? "true" : "false");
       btn.addEventListener("click", function () {
         activeTopic = topic;
+        currentPage = 1;
         renderFilters();
         renderArticles();
       });
       filtersEl.appendChild(btn);
     });
+  }
+
+  function renderPagination(totalPages) {
+    if (!paginationEl) return;
+    if (totalPages <= 1) {
+      paginationEl.hidden = true;
+      paginationEl.innerHTML = "";
+      return;
+    }
+    paginationEl.hidden = false;
+    paginationEl.innerHTML = "";
+
+    function goTo(page) {
+      currentPage = page;
+      renderArticles();
+      var rem = document.getElementById("remedies");
+      if (rem) rem.scrollIntoView({ behavior: "smooth" });
+    }
+
+    var prev = document.createElement("button");
+    prev.type = "button";
+    prev.textContent = "Prev";
+    prev.disabled = currentPage === 1;
+    prev.addEventListener("click", function () { goTo(currentPage - 1); });
+    paginationEl.appendChild(prev);
+
+    for (var p = 1; p <= totalPages; p++) {
+      (function (pageNum) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(pageNum);
+        if (pageNum === currentPage) btn.setAttribute("aria-current", "page");
+        btn.addEventListener("click", function () { goTo(pageNum); });
+        paginationEl.appendChild(btn);
+      })(p);
+    }
+
+    var next = document.createElement("button");
+    next.type = "button";
+    next.textContent = "Next";
+    next.disabled = currentPage === totalPages;
+    next.addEventListener("click", function () { goTo(currentPage + 1); });
+    paginationEl.appendChild(next);
   }
 
   function renderArticles() {
@@ -125,13 +172,22 @@
       return okTopic && okQuery;
     });
 
+    var totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    var start = (currentPage - 1) * PER_PAGE;
+    var pageItems = filtered.slice(start, start + PER_PAGE);
+
+    var keys = (Array.isArray(media.KEYS) && media.KEYS.length)
+      ? media.KEYS
+      : ["veg", "water", "leaf", "cherry"];
+
     articlesEl.innerHTML = "";
-    filtered.forEach(function (item, idx) {
+    pageItems.forEach(function (item, idx) {
       var cat = decodeEntities(item[0]).trim();
       var mins = item[1] || 5;
       var title = decodeEntities(item[2]).replace(/\s*\|\s*StillWell$/i, "");
       var url = item[4] || "#";
-      var key = media.KEYS[idx % media.KEYS.length];
+      var key = keys[idx % keys.length];
       var candidates = typeof media.candidatesFor === "function"
         ? media.candidatesFor(item[5], url)
         : [media.normalizeSrc(item[5], url)].filter(Boolean);
@@ -177,6 +233,7 @@
     });
 
     if (emptyEl) emptyEl.style.display = filtered.length ? "none" : "block";
+    renderPagination(totalPages);
   }
 
   var sform = document.getElementById("sform");
@@ -187,6 +244,7 @@
     sform.addEventListener("submit", function (e) {
       e.preventDefault();
       searchQuery = qEl ? qEl.value || "" : "";
+      currentPage = 1;
       renderArticles();
       var rem = document.getElementById("remedies");
       if (rem) rem.scrollIntoView({ behavior: "smooth" });
@@ -195,6 +253,7 @@
   if (qEl) {
     qEl.addEventListener("input", function (e) {
       searchQuery = e.target.value || "";
+      currentPage = 1;
       renderArticles();
     });
   }
@@ -203,6 +262,7 @@
       e.preventDefault();
       activeTopic = "All";
       searchQuery = "";
+      currentPage = 1;
       if (qEl) qEl.value = "";
       renderFilters();
       renderArticles();
@@ -227,7 +287,8 @@
 
   var yr = document.getElementById("year");
   if (yr) yr.textContent = String(new Date().getFullYear());
-var navTopicMap = {
+
+  var navTopicMap = {
     "#diet": "Diet & Nutrition",
     "#pain": "Pain Relief",
     "#remedies": "All"
@@ -241,6 +302,7 @@ var navTopicMap = {
       activeTopic = navTopicMap[href];
       filtersOpen = true;
       searchQuery = "";
+      currentPage = 1;
       if (qEl) qEl.value = "";
       renderFilters();
       renderArticles();
@@ -250,6 +312,7 @@ var navTopicMap = {
       if (rem) rem.scrollIntoView({ behavior: "smooth" });
     });
   });
+
   renderSlots();
   renderFilters();
   renderArticles();
