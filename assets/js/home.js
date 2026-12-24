@@ -50,21 +50,52 @@
       test: "The Encyclopedia of Power Foods",
       cream: "The Official Smoothie Diet 21-Day Program"
     };
+
+    var latest = Array.isArray(data) && Array.isArray(data[0]) ? data[0] : null;
+    var latestTitle = latest ? decodeEntities(latest[2]).replace(/\s*\|\s*StillWell$/i, "") : "";
+    var latestUrl = latest && latest[4] ? latest[4] : "";
+    var latestCandidates = (latest && typeof media.candidatesFor === "function")
+      ? media.candidatesFor(latest[5], latestUrl)
+      : (latest && latest[5] ? [media.normalizeSrc(latest[5], latestUrl)].filter(Boolean) : []);
+
+    var heroLinkEl = document.querySelector("[data-hero-link]");
+    if (heroLinkEl && latestUrl) heroLinkEl.setAttribute("href", latestUrl);
+
+    var heroTitleEl = document.querySelector("[data-hero-title]");
+    if (heroTitleEl && latestTitle) heroTitleEl.textContent = latestTitle;
+
     document.querySelectorAll("[data-slot]").forEach(function (slot) {
       var key = slot.getAttribute("data-slot");
-      var src = media.normalizeSrc((media.PHOTOS && media.PHOTOS[key]) || "", "");
-      var alt = alts[key] || key;
-      if (!src) {
+      var alt = (key === "hero" && latestTitle) ? latestTitle : (alts[key] || key);
+
+      var queue = [];
+      if (key === "hero") {
+        queue = latestCandidates.slice();
+        var fallbackHero = media.normalizeSrc((media.PHOTOS && media.PHOTOS.hero) || "", "");
+        if (fallbackHero && queue.indexOf(fallbackHero) === -1) queue.push(fallbackHero);
+      } else {
+        var src = media.normalizeSrc((media.PHOTOS && media.PHOTOS[key]) || "", "");
+        if (src) queue = [src];
+      }
+
+      if (!queue.length) {
         slot.innerHTML = media.svgFallback(key, alt);
         return;
       }
+
       var img = document.createElement("img");
-      img.src = src;
+      var idx = 0;
       img.alt = alt;
       img.decoding = "async";
       img.addEventListener("error", function () {
-        slot.innerHTML = media.svgFallback(key, alt);
-      }, { once: true });
+        idx += 1;
+        if (idx < queue.length) {
+          img.src = queue[idx];
+        } else {
+          slot.innerHTML = media.svgFallback(key, alt);
+        }
+      });
+      img.src = queue[0];
       slot.innerHTML = "";
       slot.appendChild(img);
     });
@@ -73,7 +104,7 @@
   var activeTopic = "All";
   var searchQuery = "";
   var filtersOpen = false;
-  var PER_PAGE = 8; 
+  var PER_PAGE = 8;
   var currentPage = 1;
   var filterToggleEl = document.getElementById("filter-toggle");
   var filtersEl = document.getElementById("filters");
@@ -112,13 +143,13 @@
   }
 
   function renderPagination(totalPages) {
-  if (!paginationEl && articlesEl && articlesEl.parentNode) {
-  paginationEl = document.createElement("nav");
-  paginationEl.id = "pagination";
-  paginationEl.className = "pagination";
-  paginationEl.setAttribute("aria-label", "Article pages");
-  articlesEl.parentNode.insertBefore(paginationEl, emptyEl || articlesEl.nextSibling);
-}
+    if (!paginationEl && articlesEl && articlesEl.parentNode) {
+      paginationEl = document.createElement("nav");
+      paginationEl.id = "pagination";
+      paginationEl.className = "pagination";
+      paginationEl.setAttribute("aria-label", "Article pages");
+      articlesEl.parentNode.insertBefore(paginationEl, emptyEl || articlesEl.nextSibling);
+    }
     if (!paginationEl) return;
     if (totalPages <= 1) {
       paginationEl.hidden = true;
