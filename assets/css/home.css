@@ -198,3 +198,37 @@ footer .btn.primary { background: #ffe9a3; color: #3d3000; border-color: #ffe9a3
   nav a.fb { margin: 8px 0 0; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+}
+.pagination[hidden] { display: none; }
+.pagination button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pagination button:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--green);
+}
+.pagination button[aria-current="page"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-green);
+}
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
