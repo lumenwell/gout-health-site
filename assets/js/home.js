@@ -112,6 +112,13 @@
   }
 
   function renderPagination(totalPages) {
+  if (!paginationEl && articlesEl && articlesEl.parentNode) {
+  paginationEl = document.createElement("nav");
+  paginationEl.id = "pagination";
+  paginationEl.className = "pagination";
+  paginationEl.setAttribute("aria-label", "Article pages");
+  articlesEl.parentNode.insertBefore(paginationEl, emptyEl || articlesEl.nextSibling);
+}
     if (!paginationEl) return;
     if (totalPages <= 1) {
       paginationEl.hidden = true;
