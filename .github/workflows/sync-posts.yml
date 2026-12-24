@@ -1,0 +1,46 @@
+name: Sync Posts & Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "post/*.html"
+      - "images/**/1.png"
+      - "scripts/build-posts.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync latest posts into index.html
+        run: node scripts/build-posts.js
+
+      - name: Commit updated index.html if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync latest posts to index.html"
+            git push
+          fi
