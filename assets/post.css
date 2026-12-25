@@ -68,7 +68,7 @@ tr:last-child td{border-bottom:none}
 }
 @media (max-width:600px){.art{padding:18px 15px 24px}}
 
-header{background:var(--paper);border-bottom:1px solid var(--line)}
+header:not(.sw-hd){background:var(--paper);border-bottom:1px solid var(--line)}
 .wrap.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--accent);font-weight:700}
 .logo-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;font-family:Fraunces,Georgia,serif}
