@@ -1,0 +1,100 @@
+:root {
+  --bg: #ffffff;
+  --soft: #eef6f0;
+  --cream: #fff6d6;
+  --green: #1e5a3c;
+  --green-d: #154530;
+  --on-green: #ffffff;
+  --gold: #f2c94c;
+  --on-gold: #3d3000;
+  --ink: #1f2a24;
+  --muted: #41504a;
+  --line: #d3e0d7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121817;
+    --soft: #19231f;
+    --cream: #26241a;
+    --green: #7fd09d;
+    --green-d: #a3e0b9;
+    --on-green: #0f1f17;
+    --gold: #e6bb3a;
+    --on-gold: #2b2200;
+    --ink: #eef3ef;
+    --muted: #b4c2b9;
+    --line: #2c3b33;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(92px + env(safe-area-inset-top, 0px)); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+h1, h2, h3, .logo, .sw-brand {
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  margin: 0;
+}
+a { color: var(--green); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.article-wrap, .art { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 24px 64px; }
+
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--green); color: var(--on-green);
+  padding: 10px 16px; border-radius: 8px; z-index: 100;
+}
+.skip:focus { left: 8px; }
+
+header, .sw-hd {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--bg); border-bottom: 2px solid var(--line);
+}
+.bar, .sw-hd-in {
+  max-width: 1140px; margin: 0 auto; padding: 12px 24px; min-height: 76px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.logo, .sw-brand { font-size: 1.35rem; font-weight: 700; color: var(--green); text-decoration: none; line-height: 1.15; }
+.logo span.sub, .sw-brand span {
+  display: block; font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.82rem; font-weight: 600; color: var(--muted);
+}
+
+.sw-crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px; font-size: 0.98rem; color: var(--muted); }
+.sw-crumb a { color: var(--green); text-decoration: none; font-weight: 600; }
+
+.tag { display: inline-block; background: var(--soft); color: var(--green-d); font-weight: 700; padding: 3px 14px; border-radius: 99px; margin-top: 8px; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--green); margin: 14px 0 12px; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); color: var(--green); margin: 44px 0 14px; clear: both; }
+h3 { font-size: 1.35rem; margin: 32px 0 8px; clear: both; }
+p { margin: 0 0 16px; }
+.lead, .byline { color: var(--muted); }
+
+.hero-fig { margin: 0 0 32px; border-radius: 18px; overflow: hidden; background: var(--soft); aspect-ratio: 16 / 9; }
+.hero-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.inline-fig, .postimg { width: 55%; margin: 8px auto 20px; border-radius: 12px; overflow: hidden; background: var(--soft); }
+.postimg img, .inline-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+.callout { margin: 24px 0; border-left: 6px solid var(--gold); background: var(--cream); border-radius: 0 12px 12px 0; padding: 18px 22px; clear: both; }
+.callout p { margin: 0; }
+.keybox { background: var(--cream); border-left: 6px solid var(--gold); border-radius: 0 14px 14px 0; padding: 22px 26px; margin: 24px 0; }
+
+.related { margin-top: 38px; padding-top: 22px; border-top: 2px solid var(--line); clear: both; }
+.related h3 { font-size: 1.35rem; color: var(--green); margin-bottom: 14px; }
+
+footer { background: #173a29; color: #e1ece5; padding: 48px 0 36px; font-size: 1.02rem; }
+footer a { color: #ffe9a3; }
+.disc { background: rgba(255,255,255,.07); border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; }
+.disc h3 { color: #fff; font-size: 1.1rem; margin-bottom: 8px; }
+.disc p { margin: 0 0 10px; font-size: 0.98rem; line-height: 1.6; color: #d3e3d9; }
+.copy { margin: 0; color: #b6cbbd; font-size: 0.95rem; }
