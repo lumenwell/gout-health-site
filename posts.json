@@ -20,6 +20,15 @@
   {
     "category": "Natural Remedies",
     "read": 5,
+    "title": "ARTICLE_TITLE | StillWell",
+    "excerpt": "",
+    "url": "post/_template.html",
+    "image": "images/_template/1.png",
+    "date": "2026-01-01"
+  },
+  {
+    "category": "Natural Remedies",
+    "read": 5,
     "title": "Beyond the Flare: Healing the Physical and Emotional Toll of Gout &amp; Arthritis | StillWell",
     "excerpt": "",
     "url": "post/beyond-the-flare.html",
