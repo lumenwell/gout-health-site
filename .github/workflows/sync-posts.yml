@@ -2,7 +2,7 @@ name: Sync Posts & Deploy
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - "post/*.html"
       - "images/**/1.png"
@@ -42,5 +42,6 @@ jobs:
           git add index.html sitemap.xml
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync latest posts to index.html"
+            git pull --rebase --autostash origin main
             git push
           fi
