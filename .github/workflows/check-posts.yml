@@ -1,0 +1,54 @@
+name: Check Posts Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check CSS, slugs, images, and internal links
+        shell: bash
+        run: |
+          set -euo pipefail
+          FAIL=0
+
+          if [ ! -f "assets/post.css" ]; then
+            echo "ERROR: Missing assets/post.css"
+            FAIL=1
+          fi
+
+          for f in post/*.html; do
+            base=$(basename "$f")
+            case "$base" in _*) continue ;; esac
+            slug="${base%.html}"
+
+            grep -q '\.\./assets/post\.css' "$f" || { echo "ERROR $base: missing ../assets/post.css"; FAIL=1; }
+            if grep -qi '<style' "$f"; then
+              echo "ERROR $base: inline <style> detected"
+              FAIL=1
+            fi
+
+            for token in "canonical\" href=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" \
+                         "og:url\" content=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" \
+                         "\"mainEntityOfPage\":\"https://lumenwell.github.io/gout-health-site/post/${slug}.html\""; do
+              grep -qF "$token" "$f" || { echo "ERROR $base: slug mismatch for $token"; FAIL=1; }
+            done
+
+            while IFS= read -r img; do
+              rel="${img#../}"
+              [ -f "$rel" ] || { echo "ERROR $base: missing image $rel"; FAIL=1; }
+            done < <(grep -oE '\.\./images/[^"'\'' )]+' "$f" | sort -u)
+
+            while IFS= read -r href; do
+              target="post/$href"
+              [ -f "$target" ] || { echo "ERROR $base: broken related link $target"; FAIL=1; }
+            done < <(grep -oE 'href="[a-z0-9-]+\.html"' "$f" | sed -E 's/href="|"$//g' | sort -u)
+          done
+
+          exit "$FAIL"
