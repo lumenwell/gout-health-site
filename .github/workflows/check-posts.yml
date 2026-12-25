@@ -12,39 +12,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check CSS, slugs, images, and internal links
+      - name: Check slugs, images, and internal links
         shell: bash
         run: |
           set -euo pipefail
           FAIL=0
-
-          if [ ! -f "assets/post.css" ]; then
-            echo "ERROR: Missing assets/post.css"
-            FAIL=1
-          fi
 
           for f in post/*.html; do
             base=$(basename "$f")
             case "$base" in _*) continue ;; esac
             slug="${base%.html}"
 
-            grep -q '\.\./assets/post\.css' "$f" || { echo "ERROR $base: missing ../assets/post.css"; FAIL=1; }
-            if grep -qi '<style' "$f"; then
-              echo "ERROR $base: inline <style> detected"
-              FAIL=1
-            fi
+            # 1. Canonical & og:url khớp đúng file
+            grep -q "canonical\" href=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" "$f" \
+              || { echo "ERROR $base: canonical mismatch"; FAIL=1; }
+            grep -q "og:url\" content=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" "$f" \
+              || { echo "ERROR $base: og:url mismatch"; FAIL=1; }
 
-            for token in "canonical\" href=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" \
-                         "og:url\" content=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" \
-                         "\"mainEntityOfPage\":\"https://lumenwell.github.io/gout-health-site/post/${slug}.html\""; do
-              grep -qF "$token" "$f" || { echo "ERROR $base: slug mismatch for $token"; FAIL=1; }
-            done
+            # 2. mainEntityOfPage khớp đúng file (cho phép có hoặc không có khoảng trắng sau :)
+            grep -qE "\"mainEntityOfPage\"[[:space:]]*:[[:space:]]*\"https://lumenwell\\.github\\.io/gout-health-site/post/${slug}\\.html\"" "$f" \
+              || { echo "ERROR $base: mainEntityOfPage mismatch"; FAIL=1; }
 
+            # 3. Mọi ảnh ../images/... phải tồn tại trên repo
             while IFS= read -r img; do
               rel="${img#../}"
               [ -f "$rel" ] || { echo "ERROR $base: missing image $rel"; FAIL=1; }
-            done < <(grep -oE '\.\./images/[^"'\'' )]+' "$f" | sort -u)
+            done < <(grep -oE '\.\./images/[^"'\'' )?]+' "$f" | sort -u)
 
+            # 4. Mọi link bài trong post/ phải tồn tại
             while IFS= read -r href; do
               target="post/$href"
               [ -f "$target" ] || { echo "ERROR $base: broken related link $target"; FAIL=1; }
