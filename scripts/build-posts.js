@@ -71,3 +71,28 @@ if (!markerRe.test(indexHtml)) {
 indexHtml = indexHtml.replace(markerRe, replacement);
 fs.writeFileSync(indexPath, indexHtml, "utf8");
 console.log(`Updated ${posts.length} posts in index.html (latest: ${posts[0] && posts[0].file})`);
+const siteOrigin = "https://lumenwell.github.io/gout-health-site";
+
+function toIsoDate(ts, file) {
+  const html = fs.readFileSync(path.join(root, "post", file), "utf8");
+  const m = html.match(/<meta\s+name=["']date["']\s+content=["']([^"']+)["']/i);
+  if (m && /^\d{4}-\d{2}-\d{2}$/.test(m[1].trim())) return m[1].trim();
+  return new Date(ts || Date.now()).toISOString().slice(0, 10);
+}
+
+const sitemapUrls = [
+  `  <url><loc>${siteOrigin}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+  ...posts.map((p) => {
+    const loc = `${siteOrigin}/${p.row[4].replace(/^\/+/, "")}`;
+    const lastmod = toIsoDate(p.ts, p.file);
+    return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+  })
+].join("\n");
+
+const sitemapXml =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  `${sitemapUrls}\n` +
+  `</urlset>\n`;
+
+fs.writeFileSync(path.join(root, "sitemap.xml"), sitemapXml, "utf8");
