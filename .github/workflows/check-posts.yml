@@ -10,7 +10,8 @@ jobs:
   validate-posts:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+      - name: Checkout repository
+        uses: actions/checkout@v5
 
       - name: Check slugs, images, and internal links
         shell: bash
@@ -29,7 +30,7 @@ jobs:
             grep -q "og:url\" content=\"https://lumenwell.github.io/gout-health-site/post/${slug}.html" "$f" \
               || { echo "ERROR $base: og:url mismatch"; FAIL=1; }
 
-            # 2. mainEntityOfPage khớp đúng file (cho phép có hoặc không có khoảng trắng sau :)
+            # 2. mainEntityOfPage khớp đúng file
             grep -qE "\"mainEntityOfPage\"[[:space:]]*:[[:space:]]*\"https://lumenwell\\.github\\.io/gout-health-site/post/${slug}\\.html\"" "$f" \
               || { echo "ERROR $base: mainEntityOfPage mismatch"; FAIL=1; }
 
