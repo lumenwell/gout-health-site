@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="date" content="YYYY-MM-DD">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARTICLE_TITLE | StillWell</title>
+  <meta name="description" content="ARTICLE_DESCRIPTION">
+  <link rel="canonical" href="https://lumenwell.github.io/gout-health-site/post/ARTICLE_SLUG.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StillWell">
+  <meta property="og:title" content="ARTICLE_TITLE">
+  <meta property="og:description" content="ARTICLE_DESCRIPTION">
+  <meta property="og:url" content="https://lumenwell.github.io/gout-health-site/post/ARTICLE_SLUG.html">
+  <meta property="og:image" content="https://lumenwell.github.io/gout-health-site/images/IMAGE_FOLDER/1.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ARTICLE_TITLE">
+  <meta name="twitter:description" content="ARTICLE_DESCRIPTION">
+  <meta name="twitter:image" content="https://lumenwell.github.io/gout-health-site/images/IMAGE_FOLDER/1.png">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ARTICLE_TITLE","description":"ARTICLE_DESCRIPTION","datePublished":"YYYY-MM-DD","dateModified":"YYYY-MM-DD","image":"https://lumenwell.github.io/gout-health-site/images/IMAGE_FOLDER/1.png","author":{"@type":"Organization","name":"StillWell"},"publisher":{"@type":"Organization","name":"StillWell"},"mainEntityOfPage":"https://lumenwell.github.io/gout-health-site/post/ARTICLE_SLUG.html"}</script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/post.css">
+</head>
+<body>
+  <header class="sw-hd">
+    <div class="sw-hd-in">
+      <a class="sw-brand" href="../index.html">StillWell<span>Calm habits &amp; relief</span></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sw-nav">Menu</button>
+      <nav class="sw-nav" id="sw-nav" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#diet">Diet &amp; Nutrition</a>
+        <a href="../index.html#remedies">Natural Remedies</a>
+        <a href="../index.html#pain">Pain Relief</a>
+        <a href="../index.html#products">Products</a>
+        <a class="sw-fb" href="https://www.facebook.com/profile.php?id=100063991455514" target="_blank" rel="noopener">Follow on Facebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="sw-crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="../index.html#diet">Category</a>
+      <span class="sep">/</span>
+      <span>Short Title</span>
+      <span class="sep">&middot;</span>
+      <span>X min read</span>
+    </nav>
+
+    <article class="art">
+      <span class="kicker">Category</span>
+      <h1>ARTICLE_TITLE</h1>
+      <div class="meta">Short subtitle</div>
+      <p class="lead">Opening paragraph.</p>
+
+      <div class="keybox">
+        <strong>Key Takeaways</strong>
+        <ul>
+          <li>Point 1</li>
+          <li>Point 2</li>
+        </ul>
+      </div>
+
+      <h2>Section Heading</h2>
+      <figure class="foodimg">
+        <img src="../images/IMAGE_FOLDER/1.png" alt="Image description" onerror="this.parentNode.style.display='none'">
+      </figure>
+      <p>Body paragraph.</p>
+
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep Reading</h2>
+        <div class="related-grid">
+          <a class="related-card" href="hidden-gout-triggers-drinks-sauces.html">
+            <span class="related-tag">Diet &amp; Nutrition</span>
+            <span class="related-title">Hidden Gout Triggers: Drinks &amp; Sauces</span>
+            <span class="related-meta">7 min read</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="foot">
+        Educational reference only; not a substitute for personalized medical advice.
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("menu-btn");
+      const nav = document.getElementById("sw-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", () => {
+          const open = nav.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
